@@ -576,6 +576,15 @@ button:disabled{cursor:default}
 .bombb{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 150px);z-index:20;width:64px;height:64px;padding:6px;border:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFE38A,#FF8A1F);box-shadow:0 5px 0 #8A4A08,0 0 22px rgba(255,140,40,.8);animation:bqf 1s ease-in-out infinite}
 .bombb[hidden]{display:none}.bombb svg{width:100%;height:100%}
 .bombb.on{box-shadow:0 5px 0 #8A4A08,0 0 0 4px #fff,0 0 30px rgba(255,200,60,1);animation:none;transform:scale(1.12)}
+/* journey home + win home */
+.kyj-home{position:absolute;left:16px;top:calc(env(safe-area-inset-top,0px) + 16px);z-index:5;width:54px;height:54px}
+.go.ghost.sm{min-height:0;padding:9px 14px;font-size:15px;opacity:.9}
+/* spider web sits across the trunk mouth, not over a bird */
+.ob-w{top:auto;bottom:calc(var(--w)*((var(--cap,4))*.925 - .2));width:calc(var(--w)*1.5);height:calc(var(--w)*1.2);margin-left:calc(var(--w)*-.75);z-index:15}
+.ob-w svg{transform:scaleY(.6);transform-origin:50% 60%}
+.ob-w em{top:-22%}
+.ob-w{width:calc(var(--w)*1.9);height:calc(var(--w)*1.5);margin-left:calc(var(--w)*-.95);bottom:calc(var(--w)*((var(--cap,4))*.925 - .45))}
+.ob-w svg{transform:scaleY(.55);filter:drop-shadow(0 0 4px rgba(220,240,255,.9)) drop-shadow(0 0 1px #fff)}
 
 </style>
 </head>
@@ -986,7 +995,7 @@ function paint(){const E=$("tubes");if(!E||!S)return;norm();const A=document.que
  {const H=S.T.map(trunkHTML),C=E._c||[];if(E.children.length!==H.length||C.length!==H.length){E.innerHTML=H.join("");}else{for(let i=0;i<H.length;i++)if(C[i]!==H[i]){const tmp=document.createElement("div");tmp.innerHTML=H[i];E.replaceChild(tmp.firstElementChild,E.children[i]);}}E._c=H;}$("g-un").textContent=S.undo;$("g-pl").textContent=S.plus;$("g-undo").disabled=!S.H.length||!S.undo;$("g-add").disabled=!S.plus;$("g-lv").textContent=S.lv;
  if($("g-wood")){$("g-wd").textContent=S.wood;$("g-wood").disabled=!S.wood||!(S.vine>=0||S.web>=0||S.ice.length);$("g-wood").classList.toggle("on",S.pick==="wood");}
  if($("g-hoo")){$("g-ho").textContent=S.hoo;$("g-hoo").disabled=!S.hoo||S.crow<0;}
- paintMis();paintNest();paintTm();paintMv();paintBomb();layout();if(S.gate){S.gate=0;setTimeout(gateLife,600);}
+ paintMis();paintNest();paintTm();paintMv();paintBomb();if(E.querySelector(".b.oh")&&anyMove())E.querySelectorAll(".b.oh").forEach(x=>x.classList.remove("oh"));layout();if(S.gate){S.gate=0;setTimeout(gateLife,600);}
  S.hv.forEach((v,i)=>{const pv=shownHv[i];if(pv!=null&&v<pv){const el=E.querySelector(`.tk[data-t="${i}"] .b[style*="--k:${v};"]`);if(el){el.classList.add("wake");setTimeout(()=>sfx("sel"),60);}}});shownHv=S.hv.slice();}
 function layout(){const E=$("tubes");if(!E||!S)return;const n=S.T.length,er=E.getBoundingClientRect(),acts=document.querySelector("#game .acts");
  const H=Math.max(240,(acts?acts.getBoundingClientRect().top:innerHeight-90)-er.top-14),Wd=Math.min(E.clientWidth||360,440);const cp=S.cap||4,fh=(cp-1)*.925+1.45+.9;let bw=0,bp=n;
@@ -1134,8 +1143,8 @@ function banner(st){const d=document.createElement("div");d.className="ban";d.in
 function win(){S.won=1;S.failed=0;const st3=S.used===0?3:S.used<=2?2:1;msHit("win");if(st3===3)msHit("star3");if(S.used===0)msHit("nohelp");if(S.mvMax)msHit("mvlim");const mOk=misOk();if(mOk){G.mis=G.mis||{};G.mis[S.lv]=1;}G.stars=G.stars||{};const prev=G.stars[S.lv]||0;const fe0=st3*5+(mOk?10:0)+((S.cbMax||0)>=2?S.cbMax*3:0)+(S.lv%10===0?15:0),fe=prev?Math.ceil(fe0/3):fe0;G.fe=(G.fe||0)+fe;G.stars[S.lv]=Math.max(prev,st3);let regL=0;{const r0=Math.floor((S.lv-1)/10);G.regLf=G.regLf||{};if(!G.regLf[r0]){let all=1;for(let q=r0*10+1;q<=r0*10+10;q++)if((G.stars[q]||0)<3)all=0;if(all){G.regLf[r0]=1;addLeaves(1);regL=1;}}}G.lv=Math.max(lvMax(),S.lv+1);persist();sfx("win");vib([20,40,20,40,30]);banner(st3);
  setTimeout(()=>document.querySelectorAll("#game .b[data-c]").forEach(x=>{if(fullSet(+x.dataset.c))x.classList.add("dance");}),300);document.querySelectorAll("#game .tk").forEach((x,i)=>setTimeout(()=>{x.classList.remove("sing");void x.offsetWidth;x.classList.add("sing");},i*70));
  const O=$("ov");O.hidden=false;O.innerHTML=`<div class="card"><span class="oak2"><i></i><i></i><u></u></span><b class="mini">${pick(t("shouts"))}</b><div class="cst">${[1,2,3].map(k=>`<span class="${k<=st3?"on":""}" style="--d:${k*.15}s">★</span>`).join("")}</div><small>${t("levelN",{n:S.lv})}</small><b class="ct">${t("done")}</b><span class="cs">${t("moves",{n:S.mv})}${S.used?` · ${t("helps",{n:S.used})}`:""}</span>${mOk?`<span class="mis ok wm">${MEDAL}<span>${t("misDone")}</span></span>`:""}<span class="wfe">${FEA}<b>${t("earn",{n:fe+(S.feM||0)})}</b></span>${regL||S.lfM?`<span class="wfe lfe">${GLEAF}<b>${t("leafN",{n:regL+(S.lfM||0)})}</b></span>`:""}${regL?`<small class="regm">🏆 ${t("regionLf")}</small>`:""}
-  ${S.lv%10===0&&!(G.race&&G.race[S.lv])?`<button type="button" class="go race-go" id="o-race">${S.lv%20===0?"✉️ "+t("mailBtn"):"🏁 "+t("raceBtn")}</button>`:""}<button type="button" class="go${S.lv%10===0&&!(G.race&&G.race[S.lv])?" ghost":""}" id="o-next">${t("flyMap")}</button></div>`;
- const nx=()=>{O.hidden=true;const from=S.lv,to=from+1,last=S.T.find(x=>x.length);const c=last?last[0]:0;startLevel(to);shownHv=[];paint();journey(from,to,c);};$("o-next").onclick=nx;
+  ${S.lv%10===0&&!(G.race&&G.race[S.lv])?`<button type="button" class="go race-go" id="o-race">${S.lv%20===0?"✉️ "+t("mailBtn"):"🏁 "+t("raceBtn")}</button>`:""}<button type="button" class="go${S.lv%10===0&&!(G.race&&G.race[S.lv])?" ghost":""}" id="o-next">${t("flyMap")}</button><button type="button" class="go ghost sm" id="o-home">${t("home")}</button></div>`;
+ const nx=()=>{O.hidden=true;const from=S.lv,to=from+1,last=S.T.find(x=>x.length);const c=last?last[0]:0;startLevel(to);shownHv=[];paint();journey(from,to,c);};$("o-next").onclick=nx;$("o-home").onclick=()=>{O.hidden=true;sfx("tap");renderTitle();};
  if($("o-race"))$("o-race").onclick=()=>{O.hidden=true;(S.lv%20===0?mailGame:race)(S.lv,nx);};}
 /* ---------- move-limited levels ---------- */
 function mvOn(lv){const C=cfg(lv);return lv>=12&&!C.easy&&[3,7].includes(C.pos);}
@@ -1314,8 +1323,8 @@ function levelPicker(){if(BUSY)return;const O=$("ov"),mx=lvMax(),St=G.stars||{};
   O.innerHTML=`${DEFS}<div class="kyj-cam"><svg width="${W}" height="${tot}" viewBox="0 0 ${W} ${tot}">${stars}${trees}<path d="${seg(a,b)}" class="kyj-road"/><path d="${seg(a,b)}" class="kyj-dots"/><path d="${seg(a,from)}" class="kyj-done"/><path d="${seg(from,to)}" class="kyj-go" id="kyj-p"/>${Array.from({length:b-a+1},(_,k)=>node(a+k)).join("")}</svg><div class="kyj-bird">${bird(c)}</div></div>
    <div class="kyj-top"><small>${newReg?t("newRegion"):up(t("map"))} · ${up(t("regions")[reg%6])}</small><b class="kyj-shout">${pick(t("shouts"))}</b></div>
    <div class="kyj-stamp"><small>${boss?t("master"):t("level")}</small><b>${to}</b><span>${info&&info.sub?info.sub:newReg?t("welcome",{r:t("regions")[reg%6]}):boss?t("bossSub"):pick(t("subs"))}</span>${info&&info.chips?`<i>${info.chips.map(x=>`<em>${x}</em>`).join("")}</i>`:""}</div>
-   <button type="button" class="kyj-start">${t("letsFly")}</button><small class="kyj-skip">${t("tapSkip")}</small>`;
-  document.body.appendChild(O);requestAnimationFrame(()=>O.classList.add("on"));
+   <button type="button" class="disc kyj-home" aria-label="${t("home")}">${IC.home}</button><button type="button" class="kyj-start">${t("letsFly")}</button><small class="kyj-skip">${t("tapSkip")}</small>`;
+  document.body.appendChild(O);requestAnimationFrame(()=>O.classList.add("on"));O.querySelector(".kyj-home").addEventListener("click",e=>{e.stopPropagation();sfx("tap");O.remove();renderTitle();});
   const cam=O.querySelector(".kyj-cam"),bd=O.querySelector(".kyj-bird"),path=O.querySelector("#kyj-p"),L=path.getTotalLength();path.style.strokeDasharray=L;path.style.strokeDashoffset=L;
   const set=(f)=>{const p=path.getPointAtLength(L*f),q=path.getPointAtLength(Math.min(L,L*f+2));bd.style.transform=`translate(${p.x-32}px,${p.y-74}px) scaleX(${q.x<p.x-.1?-1:1})`;cam.style.transform=`translate(${(innerWidth-W)/2}px,${H*.55-p.y}px)`;path.style.strokeDashoffset=L*(1-f);};
   set(0);let done=false,raf=0,t0=0;const DUR=1900;
