@@ -616,6 +616,13 @@ button:disabled{cursor:default}
 .b .mq svg,.b.zz .mq svg,.lite .b .mq svg{filter:none!important}
 .gpop .grw{top:-10px}
 @keyframes grw{0%{transform:translate(-50%,0) scale(0)}30%{transform:translate(-50%,-34px) scale(1.25)}50%{transform:translate(-50%,-38px) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-56px) scale(1)}}
+.gpop .gbx{animation:gbx2 .75s ease forwards}
+.gpop .gl{animation:glid2 .75s ease forwards}
+@keyframes gbx2{0%{transform:scale(.4) translateY(10px)}25%{transform:scale(1.1)}35%,55%{transform:scale(1) rotate(-12deg)}45%,65%{transform:scale(1.05) rotate(12deg)}80%{transform:scale(1.15) rotate(0);opacity:1}100%{transform:scale(1.7);opacity:0}}
+@keyframes glid2{0%,75%{transform:none}100%{transform:translateY(-10px) rotate(-20deg)}}
+.gpop .gfl{position:absolute;left:-60px;top:-70px;width:120px;height:120px;border-radius:50%;opacity:0;background:radial-gradient(circle,#fff 0,#FFF3B0 25%,rgba(255,210,63,.55) 45%,rgba(255,210,63,0) 70%),repeating-conic-gradient(rgba(255,230,128,.55) 0 12deg,transparent 12deg 30deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:gfl .9s .55s ease-out forwards}
+@keyframes gfl{0%{opacity:0;transform:scale(.3) rotate(0)}30%{opacity:1;transform:scale(1.1) rotate(20deg)}100%{opacity:0;transform:scale(1.5) rotate(60deg)}}
+.gpop .grw{animation-delay:.62s}
 
 </style>
 </head>
@@ -1083,7 +1090,7 @@ const SPK=`<i class="sp s1">✦</i><i class="sp s2">✦</i><i class="sp s3">✧<
 function mysRoll(){const r=Math.random();if(S.mvMax&&r<.22)return{k:"mv",n:3};if(lives()<LMAX&&r>.94)return{k:"hp",n:1};if(r>.86)return{k:"lf",n:1};return{k:"fe",n:[5,5,8,10,15][Math.floor(Math.random()*5)]};}
 function mysCheck(){if(!S.mys||!S.mys.length)return;const go=S.mys.filter(([tt,k])=>S.T[tt].length-1<=k);if(!go.length)return;S.mys=S.mys.filter(m=>!go.includes(m));paint();msHit("mys",go.length);
  go.forEach(([tt],j)=>setTimeout(()=>{const w=mysRoll(),n=w.n;if(w.k==="lf"){addLeaves(1);S.lfM=(S.lfM||0)+1;}else if(w.k==="mv"){S.mvX=(S.mvX||0)+3;paint();}else if(w.k==="hp"){G.lives=Math.min(LMAX,lives()+1);if(G.lives>=LMAX)G.lifeT=0;}else{S.feM=(S.feM||0)+n;G.fe=(G.fe||0)+n;}save();sfx("fan");const el=document.querySelector(`.tk[data-t="${tt}"]`);
-  if(el){const r=el.getBoundingClientRect(),d=document.createElement("div");d.className="gpop";const ic=w.k==="lf"?GLEAF:w.k==="fe"?FEA:w.k==="mv"?'<span class="gi">👣</span>':'<span class="gi">❤️</span>';d.innerHTML=`<div class="gbx">${GIFT}</div><div class="grw">${ic}<b>+${n}</b></div>`;d.style.cssText=`left:${r.left+r.width/2}px;top:${r.top}px`;document.body.appendChild(d);setTimeout(()=>{fxAt(tt,["#FFD23F","#FFF3B0","#fff","#E0385E"],34);vib([15,30,25]);},420);setTimeout(()=>d.remove(),1900);}
+  if(el){const r=el.getBoundingClientRect(),d=document.createElement("div");d.className="gpop";const ic=w.k==="lf"?GLEAF:w.k==="fe"?FEA:w.k==="mv"?'<span class="gi">👣</span>':'<span class="gi">❤️</span>';d.innerHTML=`<div class="gfl"></div><div class="gbx">${GIFT}</div><div class="grw">${ic}<b>+${n}</b></div>`;d.style.cssText=`left:${r.left+r.width/2}px;top:${r.top}px`;document.body.appendChild(d);setTimeout(()=>{fxAt(tt,["#FFD23F","#FFF3B0","#fff","#E0385E"],34);vib([15,30,25]);},600);setTimeout(()=>d.remove(),1900);}
   toast(t("gift_"+w.k,{n}));mood([topB(tt)],"joy",1200);},200+j*600));persist();}
 function combo(n){msHit("combo");const W=$("game");if(!W)return;W.querySelectorAll(".cmb").forEach(e=>e.remove());const d=document.createElement("div");d.className="cmb";d.innerHTML=`<b>${t("combo",{n})}</b>`;W.appendChild(d);setTimeout(()=>d.remove(),1400);shake(W);sfx("fan");FXC.confetti(28+n*12);}
 function crowTick(full){
