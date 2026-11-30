@@ -1110,7 +1110,7 @@ const VIMG="img/v/";
 const VHN=["red","yellow","blue","green","purple","orange","pink","cyan","white","maroon","brown","lime"];
 const VREV=[0,34,60,84,100];               /* % of the finished house revealed per built step (bottom-up) */
 const vStep=hs=>VPARTS.filter(p=>hs[p]>=0).length;
-const VOAK={1:{ar:.967,L:[.25,.477],R:[.805,.506]},2:{ar:1.064,L:[.264,.457],R:[.78,.44]},3:{ar:1.028,L:[.212,.53],R:[.814,.542]}};
+const VOAK={1:{ar:.967,L:[.25,.477],R:[.805,.506]},2:{ar:1.064,L:[.264,.457],R:[.78,.44]},3:{ar:1.045,L:[.21,.514],R:[.855,.523]}};
 const VOW=318,VOB=396;
 const vOakK=st=>st>=4?3:st>=2?2:1;
 function vOakImg(st){return VIMG+"oak"+vOakK(st)+".webp";}
