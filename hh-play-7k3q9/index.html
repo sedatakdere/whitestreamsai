@@ -819,6 +819,11 @@ const VFAM=[0,1,2,3,4,5];
 const mixc=(a,b,k)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return "#"+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,"0")).join("");};
 function vRand(seed){let s=seed>>>0||1;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
 
+/* ---------- lobed oak leaf in gold */
+const OAKLEAF=(()=>{const P=[[0,-10],[2.4,-8.6],[1.7,-6.6],[4,-5.6],[2.8,-3.4],[4.8,-2.2],[3.2,-.2],[4.2,2],[2,2.6],[1.2,4.6]];let d=`M0 -10`;for(let i=1;i<P.length;i++){const [x,y]=P[i],[px,py]=P[i-1];d+=`Q${((px+x)/2+(i%2?1.2:-.6)).toFixed(1)} ${((py+y)/2).toFixed(1)} ${x} ${y}`;}d+=`L0 8`;for(let i=P.length-1;i>=1;i--){const [x,y]=P[i-1],[px,py]=P[i];d+=(i===P.length-1?`L${-px} ${py}`:"")+`Q${(-((px+x)/2+(i%2?1.2:-.6))).toFixed(1)} ${((py+y)/2).toFixed(1)} ${-x} ${y}`;}return d+"Z";})();
+function goldLeaf(x,y,rot,sc,cls,st){return `<g transform="translate(${x.toFixed?x.toFixed(1):x} ${y.toFixed?y.toFixed(1):y}) rotate(${rot|0}) scale(${sc||1})"${cls?` class="${cls}"`:""}${st?` style="${st}"`:""}><path d="${OAKLEAF}" fill="url(#gleafg)" stroke="#9A5E08" stroke-width=".9" stroke-linejoin="round"/><path d="M0 -8.4V7.6M0 -4l2.4-1.6M0 -4l-2.4-1.6M0 0l2.8-1.4M0 0l-2.8-1.4M0 3.4l2-1M0 3.4l-2-1" stroke="#B5770A" stroke-width=".6" fill="none" stroke-linecap="round"/></g>`;}
+const GLEAFDEF='<linearGradient id="gleafg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0A0"/><stop offset=".45" stop-color="#FFD23F"/><stop offset="1" stop-color="#E8A020"/></linearGradient>';
+
 /* ---------- house: viewBox 0 0 120 150; st={w,r,d,x} each -1 (not built) or 0..2 */
 function houseSVG(c,st,opt){opt=opt||{};const fc=COL[c],light=mixc(fc,"#ffffff",.55),deep=mixc(fc,"#000000",.35),id="h"+c+(opt.uid||"");
  const W=st.w,R=st.r,D=st.d,X=st.x,lit=D>=0;
@@ -940,7 +945,7 @@ function villageOak(st,owl){const q="o"+st,k=st/5,L=["#8A8A66","#7A9A58","#62A44
  let s=`<svg viewBox="0 0 360 400" class="voak" aria-hidden="true"><defs>
  <linearGradient id="${q}vbark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4E3420"/><stop offset=".45" stop-color="#7A5434"/><stop offset="1" stop-color="#4A301C"/></linearGradient>
  <radialGradient id="${q}vcan" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="${HL}"/><stop offset=".6" stop-color="${L}"/><stop offset="1" stop-color="${D}"/></radialGradient>
- <radialGradient id="${q}voglow"><stop offset="0" stop-color="#FFE38A" stop-opacity="${(.1+k*.45).toFixed(2)}"/><stop offset="1" stop-color="#FFE38A" stop-opacity="0"/></radialGradient></defs>
+ ${GLEAFDEF}<radialGradient id="${q}voglow"><stop offset="0" stop-color="#FFE38A" stop-opacity="${(.1+k*.45).toFixed(2)}"/><stop offset="1" stop-color="#FFE38A" stop-opacity="0"/></radialGradient></defs>
  <ellipse cx="180" cy="150" rx="190" ry="160" fill="url(#${q}voglow)"/>`;
  // roots
  s+=`<path d="M150 392c-18-2-40 2-58 8M210 392c18-2 42 2 60 8M168 394c-6 2-14 4-20 6M192 394c6 2 14 4 20 6" stroke="#4A301C" stroke-width="9" fill="none" stroke-linecap="round"/>`;
@@ -965,7 +970,7 @@ function villageOak(st,owl){const q="o"+st,k=st/5,L=["#8A8A66","#7A9A58","#62A44
  for(let i=0;i<Math.round(20+40*k);i++){const b=blobs[Math.floor(r()*n)],a=r()*6.28,d=r()*b[2]*.8,x=b[0]+Math.cos(a)*d,y=b[1]+Math.sin(a)*d;s+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)}q4-5 8 0q-4 4-8 0z" fill="${D}" opacity=".45"/>`;}
  if(st===0)for(let i=0;i<6;i++){s+=`<path d="M${(90+r()*180).toFixed(0)} ${(60+r()*120).toFixed(0)}l${(r()*16-8).toFixed(0)} ${(10+r()*10).toFixed(0)}" stroke="#4A3A28" stroke-width="2.4" stroke-linecap="round"/>`;}
  // golden leaves
- for(let i=0;i<st*5;i++){const b=blobs[i%n],a=r()*6.28,d=r()*b[2]*.7,x=b[0]+Math.cos(a)*d,y=b[1]+Math.sin(a)*d;s+=`<path class="gl" style="--d:${(i*.23)%2}s" d="M${x.toFixed(0)} ${(y-7).toFixed(0)}c4 3 6 6 6 9s-3 6-6 7c-3-1-6-3-6-7s2-6 6-9z" fill="#FFD23F" stroke="#B5770A" stroke-width="1.2"/>`;}
+ for(let i=0;i<st*5;i++){const b=blobs[i%n],a=r()*6.28,d=r()*b[2]*.7,x=b[0]+Math.cos(a)*d,y=b[1]+Math.sin(a)*d;s+=goldLeaf(x,y,r()*80-40,.95,"gl",`--d:${((i*.23)%2).toFixed(2)}s`);}
  // lanterns hang when blooming
  if(st>=2)[[96,200],[262,196],[140,214],[222,214]].slice(0,st-1).forEach(([x,y])=>{s+=`<path d="M${x} ${y-16}v12" stroke="#3A2414" stroke-width="1.2"/><circle cx="${x}" cy="${y+3}" r="14" fill="url(#${q}voglow)" class="vlamp"/><rect x="${x-5}" y="${y-4}" width="10" height="13" rx="3" fill="#FFD978" stroke="#5A3A18" stroke-width="1.4"/>`;});
  return s+`</svg>`;}
@@ -1616,13 +1621,13 @@ const OAKST=[0,3,10,20,35,60];
 const oakStage=()=>{const n=G.lfTot||0;let s=0;OAKST.forEach((v,i)=>{if(n>=v)s=i;});return s;};
 function oakSVG(st){const k=st/5,lush=["#7A7A52","#6E8A4A","#5E9A44","#52A83E","#4AB43C","#45BE3A"][st],dark=["#5A5A3A","#4E6A34","#427A30","#3A862C","#348E2A","#2E962A"][st];
  const cl=[[100,74,46],[62,96,36],[138,96,36],[78,58,30],[122,58,30],[100,44,28],[46,118,24],[154,118,24]];const gold=[[70,70],[128,64],[100,42],[56,104],[146,102],[92,86],[114,92],[80,52],[124,40],[102,110],[64,86],[140,80],[88,32],[112,70],[74,118],[132,118],[100,64],[50,96],[150,90],[96,100]].slice(0,st*4);
- return `<svg viewBox="0 0 200 220" class="oak-svg st${st}" aria-hidden="true"><defs><radialGradient id="oglow"><stop offset="0" stop-color="#FFE38A" stop-opacity="${(.12+k*.5).toFixed(2)}"/><stop offset="1" stop-color="#FFE38A" stop-opacity="0"/></radialGradient></defs>
+ return `<svg viewBox="0 0 200 220" class="oak-svg st${st}" aria-hidden="true"><defs>${GLEAFDEF}<radialGradient id="oglow"><stop offset="0" stop-color="#FFE38A" stop-opacity="${(.12+k*.5).toFixed(2)}"/><stop offset="1" stop-color="#FFE38A" stop-opacity="0"/></radialGradient></defs>
  <circle cx="100" cy="80" r="98" fill="url(#oglow)"/>
  <path d="M84 214c4-22 6-52 2-84l28 0c-4 32-2 62 2 84z" fill="#6B4A2E" stroke="#3A2414" stroke-width="2.4"/><path d="M60 216c12-6 22-10 28-8M140 216c-12-6-22-10-28-8" stroke="#3A2414" stroke-width="5" fill="none" stroke-linecap="round"/>
  <path d="M92 160c-14-10-30-14-44-12M110 150c14-12 30-16 44-12" stroke="#5A3C24" stroke-width="7" fill="none" stroke-linecap="round"/>
  ${cl.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${lush}" stroke="${dark}" stroke-width="2.4"/>`).join("")}
  ${cl.slice(0,5).map(([x,y,r])=>`<circle cx="${x-r*.3}" cy="${y-r*.35}" r="${r*.35}" fill="#fff" opacity="${(.05+k*.1).toFixed(2)}"/>`).join("")}
- ${gold.map(([x,y],i)=>`<path class="gl" style="--d:${(i*.23)%2}s" d="M${x} ${y-6}c3 2 5 5 5 8s-2 5-5 6c-3-1-5-3-5-6s2-6 5-8z" fill="#FFD23F" stroke="#B5770A" stroke-width="1"/>`).join("")}
+ ${gold.map(([x,y],i)=>goldLeaf(x,y,(i*37)%70-35,.8,"gl",`--d:${((i*.23)%2).toFixed(2)}s`)).join("")}
  <g transform="translate(100 176)">${st>=3?'<path d="M-10 -4q4-5 8 0M2 -4q4-5 8 0" stroke="#2A1408" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M-6 8q6 6 12 0" stroke="#2A1408" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="-14" cy="4" rx="3.4" ry="2" fill="#FF8FA8" opacity=".6"/><ellipse cx="14" cy="4" rx="3.4" ry="2" fill="#FF8FA8" opacity=".6"/>':'<path d="M-10 -2h8M2 -2h8" stroke="#2A1408" stroke-width="2.4" stroke-linecap="round"/><path d="M-5 10q5-4 10 0" stroke="#2A1408" stroke-width="2.4" fill="none" stroke-linecap="round"/>'}</g></svg>`;}
 const OAKRW=[null,{fe:50},{fe:100},{unl:"leafcrown"},{fe:200},{unl:"ulu"}];
 function addLeaves(n){G.lf=(G.lf||0)+n;const s0=oakStage();G.lfTot=(G.lfTot||0)+n;const s1=oakStage();const got=[];for(let s=s0+1;s<=s1;s++){const r=OAKRW[s];if(r.fe){G.fe=(G.fe||0)+r.fe;got.push("+"+r.fe+" "+t("fe"));}if(r.unl){G.unl=G.unl||{};G.unl[r.unl]=1;got.push(t(r.unl==="ulu"?"sk_ulu":"it_leafcrown"));}}save();return {s0,s1,got};}
