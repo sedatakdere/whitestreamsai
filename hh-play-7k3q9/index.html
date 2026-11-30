@@ -880,8 +880,8 @@ const SEEN=new Set();function fresh(k,i){const key=S.lv+":"+k+":"+i+":"+(S.H?0:0
 function locked(i){return !!S&&(i===S.vine||i===S.web||i===S.storm);}
 function iceTop(i){let f=-1;if(S&&S.ice)S.ice.forEach(([t,k])=>{if(t===i&&k>f)f=k;});return f;}
 function isIce(i,k){return !!(S&&S.ice&&S.ice.some(([t,kk])=>t===i&&kk===k));}
-function obs(lv){const C=cfg(lv),p=C.pos,I={7:"ice",15:"crow",21:"vine",28:"web",31:"storm"};const o={ice:0,crow:0,vine:0,web:0,storm:0};if(I[lv]){o[I[lv]]=1;return o;}
- if(C.easy)return o;const on=[["storm",31,[0,3,8]],["web",28,[0,3,9]],["vine",21,[1,7]],["crow",15,[2,8]],["ice",7,[1,3,7,9]]].filter(([k,from,ps])=>lv>from&&ps.includes(p)).slice(0,2);on.forEach(([k])=>o[k]=1);return o;}
+function obs(lv){const C=cfg(lv),p=C.pos,I={7:"ice",15:"crow",21:"vine"};const o={ice:0,crow:0,vine:0,web:0,storm:0};if(I[lv]){o[I[lv]]=1;return o;}
+ if(C.easy)return o;const on=[["vine",21,[1,7]],["crow",15,[2,8]],["ice",7,[1,3,7,9]]].filter(([k,from,ps])=>lv>from&&ps.includes(p)).slice(0,2);on.forEach(([k])=>o[k]=1);return o;}
 function tmOn(lv){const p=(lv-1)%10;return lv===36||(lv>36&&[2,4,9].includes(p));}
 function setupObs(lv){const O=obs(lv),r=rand(lv*31337+7),T=S.T,full=T.map((x,i)=>i).filter(i=>T[i].length>1),pickT=ex=>{const c=full.filter(i=>!ex.includes(i));return c.length?c[Math.floor(r()*c.length)]:-1;};
  S.seed=Date.now();S.ice=[];S.vine=-1;S.web=-1;S.webN=0;S.bomb=null;S.crow=-1;S.crowN=0;S.crowIn=0;S.crowTap=0;S.noCrow=0;S.stolen=-1;S.stealN=0;S.crowLv=O.crow?1:0;S.pick=0;S.storm=-1;S.stormN=0;S.stormLv=O.storm?1:0;S.cb=0;S.cbT=0;
@@ -935,7 +935,7 @@ const lvMax=()=>+G.lv||1;
 function startLevel(lv){const {T,C}=make(lv);S={lv,T,H:[],undo:3,plus:1,used:0,mv:0,sel:-1,won:0,cap:CAP,cfg:{nc:C.nc,emp:C.emp,cap:C.cap,hid:C.hid,kind:C.kind},hv:C.hid?T.map(x=>Math.max(0,x.length-1)):T.map(()=>0)};setupObs(lv);setMoves(lv);S.gate=1;streak=0;persist();}
 function persist(){const o=Object.assign({},S);o.H=S.H.slice(-30);G.cur=o;save();}
 function resume(){const o=G.cur;if(o&&Array.isArray(o.T)&&!o.won){S=Object.assign({},o,{sel:-1,pick:0});CAP=S.cap||4;norm();return true;}return false;}
-function norm(){if(!S)return;if(!S.ice)S.ice=[];["vine","web","crow"].forEach(k=>{if(S[k]==null)S[k]=-1;});S.webN=S.webN||0;S.crowIn=S.crowIn||0;S.crowTap=S.crowTap||0;if(S.stolen==null)S.stolen=-1;S.stealN=S.stealN||0;S.crowN=S.crowN||0;S.mys=S.mys||[];S.mvMax=S.mvMax||0;S.mvX=S.mvX||0;if(S.bomb===undefined)S.bomb=null;S.cbMax=S.cbMax||0;if(S.storm==null)S.storm=-1;S.stormN=S.stormN||0;S.tmMax=S.tmMax||0;S.tm=S.tm==null?S.tmMax:S.tm;S.wood=S.wood||0;S.woodLv=S.woodLv||(S.wood?1:0);S.hoo=0;if(S.mis===undefined)S.mis=null;S.hv=S.hv||[];while(S.hv.length<S.T.length)S.hv.push(0);S.T.forEach((x,i)=>{S.hv[i]=Math.min(S.hv[i]||0,Math.max(0,x.length-1));});}
+function norm(){if(!S)return;if(!S.ice)S.ice=[];["vine","web","crow"].forEach(k=>{if(S[k]==null)S[k]=-1;});S.webN=S.webN||0;S.crowIn=S.crowIn||0;S.crowTap=S.crowTap||0;if(S.stolen==null)S.stolen=-1;S.stealN=S.stealN||0;S.crowN=S.crowN||0;S.mys=S.mys||[];S.mvMax=S.mvMax||0;S.mvX=S.mvX||0;if(S.bomb===undefined)S.bomb=null;S.cbMax=S.cbMax||0;if(S.storm==null)S.storm=-1;S.storm=-1;S.stormLv=0;if(S.web>=0){S.web=-1;S.webN=0;S.bomb=null;};S.stormN=S.stormN||0;S.tmMax=S.tmMax||0;S.tm=S.tm==null?S.tmMax:S.tm;S.wood=S.wood||0;S.woodLv=S.woodLv||(S.wood?1:0);S.hoo=0;if(S.mis===undefined)S.mis=null;S.hv=S.hv||[];while(S.hv.length<S.T.length)S.hv.push(0);S.T.forEach((x,i)=>{S.hv[i]=Math.min(S.hv[i]||0,Math.max(0,x.length-1));});}
 
 /* ---------- scene pieces ---------- */
  const LEAF='<path d="M0 0c2-2 3-5 6-5 0-3 3-5 5-3 1-3 4-3 6-1 2-2 5-1 5 2 3 0 4 3 4 5-1 2-3 3-5 3 0 3-3 4-5 2-1 2-4 3-6 0-2 2-5 1-5-1-3 1-5-1-5-2z"/>';
@@ -1414,7 +1414,7 @@ function levelPicker(){if(BUSY)return;const O=$("ov"),mx=lvMax(),St=G.stars||{};
  O.querySelectorAll("[data-lk]").forEach(b=>b.onclick=()=>{sfx("bad");b.classList.remove("nope");void b.offsetWidth;b.classList.add("nope");});
  O.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{O.hidden=true;sfx("tap");startLevel(+b.dataset.lv);shownHv=[];paint();setTimeout(newHint,500);});$("pk-x").onclick=()=>{O.hidden=true;};}
 
- function journey(from,to,c0){const sn=seenNew();const info={c:c0,chips:jchips(),sub:({7:t("new7"),11:t("new11"),15:t("new15"),18:t("new18"),21:t("new21"),25:t("new25"),28:t("new28"),33:t("new33"),38:t("new38"),13:t("newMys"),31:t("new41"),36:t("new46")})[to]||sn};document.getElementById("kyj")&&document.getElementById("kyj").remove();
+ function journey(from,to,c0){const sn=seenNew();const info={c:c0,chips:jchips(),sub:({7:t("new7"),11:t("new11"),15:t("new15"),18:t("new18"),21:t("new21"),25:t("new25"),33:t("new33"),38:t("new38"),13:t("newMys"),36:t("new46")})[to]||sn};document.getElementById("kyj")&&document.getElementById("kyj").remove();
   const W=Math.min(innerWidth,520),H=innerHeight,gap=128,a=Math.max(1,from-3),b=to+3;
   const P=i=>[W/2+Math.sin(i*1.25)*W*.26,(b-i)*gap+H*.4];const tot=(b-a)*gap+H*.8;
   const seg=(i,j)=>{let d="";for(let k=i;k<j;k++){const [x1,y1]=P(k),[x2,y2]=P(k+1);d+=(k===i?`M${x1} ${y1}`:"")+`C${x1} ${y1-gap*.55} ${x2} ${y2+gap*.55} ${x2} ${y2}`;}return d;};
