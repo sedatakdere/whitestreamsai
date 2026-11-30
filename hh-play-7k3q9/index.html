@@ -678,6 +678,11 @@ button:disabled{cursor:default}
 @keyframes fdJump{to{transform:translateY(-11px)}}
 @keyframes fdSway{from{transform:rotate(-9deg)}to{transform:rotate(9deg) translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.b svg.fd{animation:none!important}}
+.oakimg{display:block;width:100%;height:auto;margin:0 auto}
+.oakwrap .oakimg{max-width:270px;animation:oakIn .7s cubic-bezier(.3,1.5,.5,1) both}
+.oakwrap.sm .oakimg{max-width:170px}
+@keyframes oakIn{from{transform:scale(.7);opacity:0}}
+.disc.oakdisc .oakimg{width:118%;margin:-4% -9% 0}
 
 /* ===== Kuş Köyü ===== */
 .vstar{animation:vtw 2.4s ease-in-out infinite alternate;animation-delay:var(--d)}
@@ -1179,6 +1184,9 @@ function houseIMG(c,hs,cls){const n=typeof hs==="number"?hs:vStep(hs),rv=VREV[n]
  return `<span class="himg${cls?" "+cls:""}" style="--rv:${rv}%">${n<4?`<span class="hl hr"><img src="${VIMG}h_ruin.webp" alt="" draggable="false"></span>`:""}${n>0?`<span class="hl hf"><img src="${VIMG}h_${VHN[c]}.webp" alt="" draggable="false"></span>`:""}${n>0&&n<4?scaffSVG(rv):""}</span>`;}
 function chickIMG(c,cls){return `<img class="chimg${cls?" "+cls:""}" src="${VIMG}c${c}.webp" alt="" draggable="false">`;}
 function nestIMG(k){return `<span class="vnest${k?" k"+k:""}"><img class="nb" src="${VIMG}nest.webp" alt="" draggable="false"><svg class="ncr" viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="none" stroke="#5A3A22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${k>=1?`<path d="M16 38l16 6-8 10 16 5"/>`:""}${k>=2?`<path d="M82 28l-10 10 12 6-8 12"/>`:""}${k>=3?`<path d="M10 64l18-5 10 8 14-9 14 7 14-5 12 3"/>`:""}</g></svg></span>`;}
+/* painted oak for popups / title disc; odd stages look a touch livelier than even ones */
+function oakIMG(st,cls){st=Math.max(0,Math.min(5,st|0));const f=["saturate(.65) brightness(.9)","none","saturate(.85)","saturate(1.1)","none","saturate(1.15) brightness(1.05) drop-shadow(0 0 14px rgba(255,214,90,.65))"][st];
+ return `<img class="oakimg${cls?" "+cls:""}" src="${vOakImg(st)}" alt="" draggable="false" style="filter:${f}">`;}
 
 "use strict";
 /* ============================================================
@@ -1603,7 +1611,7 @@ function renderTitle(){const E=$("title");E.innerHTML=titleHTML();show("title");
  $("t-play").onclick=()=>{sfx("tap");if(!resume()||S.lv!==lvMax())startLevel(lvMax());openGame();};
  $("t-map").onclick=()=>{sfx("tap");if(!S&&!resume())startLevel(lvMax());openGame();setTimeout(levelPicker,50);};
  $("t-shop").onclick=()=>{sfx("tap");shop();};
- {const b=document.createElement("button");b.className="disc oakdisc";b.id="t-oak";b.setAttribute("aria-label",t("oakT"));b.innerHTML=oakSVG(oakStage())+(vCanBuild()?`<i class="nb2">🔨</i>`:"");$("t-snd").after(b);b.onclick=()=>{village();};}
+ {const b=document.createElement("button");b.className="disc oakdisc";b.id="t-oak";b.setAttribute("aria-label",t("oakT"));b.innerHTML=oakIMG(oakStage(),"sm")+(vCanBuild()?`<i class="nb2">🔨</i>`:"");$("t-snd").after(b);b.onclick=()=>{village();};}
  {const b=document.createElement("button");b.className="disc msdisc";b.id="t-ms";b.innerHTML=`📋${msReady()?`<i class="nb2">${msReady()}</i>`:""}`;$("t-oak").after(b);b.onclick=()=>{sfx("tap");missionPanel();};}
  setTimeout(()=>{if($("title")&&!document.querySelector(".oakov"))dailyPop();},500);
  $("t-snd").onclick=()=>{G.snd=sndOn()?0:1;save();renderTitle();};
@@ -1658,7 +1666,7 @@ function fly(a,b,m){BUSY=true;const E=$("tubes");const A=E.querySelector(`.tk[da
   const c=el.cloneNode(true);c.classList.add("fly");c.style.cssText=`position:fixed;left:${sx-SZ/2}px;top:${sy-SZ/2}px;width:${SZ}px;height:${SZ}px;margin:0;bottom:auto;z-index:60`;document.body.appendChild(c);el.style.visibility="hidden";fl.push(c);
   setTimeout(()=>{const col=COL[S.T[a][S.T[a].length-1-j]]||"#fff";FXC.burst(sx,sy,[col,"#fff"],7,{sp:3.5,up:2.5,sz:5});},j*gap);
   const k0=1/K;fxFlight(c,j*gap,dur,COL[S.T[a][S.T[a].length-1-j]]||"#fff",txc,tyc+sz*.42,sz);c.animate([{transform:`translate(0,0) scale(${k0})`},{transform:`translate(${mx-sx}px,${my-sy}px) rotate(${dir*8}deg) scale(1)`,offset:.42},{transform:`translate(${mx-sx}px,${my-sy-6}px) rotate(${-dir*4}deg) scale(.96)`,offset:.55},{transform:`translate(${txc-sx}px,${tyc-sy-8}px) rotate(${-dir*4}deg) scale(${k0*1.05})`,offset:.9},{transform:`translate(${txc-sx}px,${tyc-sy}px) rotate(0) scale(${k0})`}],{duration:dur,delay:j*gap,easing:"cubic-bezier(.4,0,.3,1)",fill:"both"});});
- setTimeout(()=>{const pre=S.T[b].length;S.H.push(S.T.map(x=>x.slice()));for(let k=0;k<m;k++)S.T[b].push(S.T[a].pop());const thw=pre?iceAt(b,pre-1):null;if(thw&&S.T[b][pre-1]===S.T[b][pre]){S.ice=S.ice.filter(x=>x!==thw);misInc("ice");setTimeout(()=>{sfx("crack");fxAt(b,["#E6F7FF","#A8DCFF","#FFE38A"],16);toast(t("iceThaw"));mood([document.querySelector(`.tk[data-t="${b}"] .b[style*="--k:${pre-1};"]`)],"joy",1200);},120);}S.mv++;S.sel=-1;if(S.mvMax&&mvLeft()<=0)setTimeout(()=>{if(!solved(S.T))outOfMoves();},700);fl.forEach(c=>c.remove());BUSY=false;const tb=S.T[b],full=tb.length===CAP&&tb.every(x=>x===tb[0]);paint();if(full)setTimeout(()=>chickPop(b,tb[0]),450);
+ setTimeout(()=>{const pre=S.T[b].length;S.H.push(S.T.map(x=>x.slice()));for(let k=0;k<m;k++)S.T[b].push(S.T[a].pop());const thw=pre?iceAt(b,pre-1):null;if(thw&&S.T[b][pre-1]===S.T[b][pre]){S.ice=S.ice.filter(x=>x!==thw);misInc("ice");setTimeout(()=>{sfx("crack");fxAt(b,["#E6F7FF","#A8DCFF","#FFE38A"],16);toast(t("iceThaw"));mood([document.querySelector(`.tk[data-t="${b}"] .b[style*="--k:${pre-1};"]`)],"joy",1200);},120);}S.mv++;S.sel=-1;if(S.mvMax&&mvLeft()<=0)setTimeout(()=>{if(!solved(S.T))outOfMoves();},700);fl.forEach(c=>c.remove());BUSY=false;const tb=S.T[b],full=tb.length===CAP&&tb.every(x=>x===tb[0]);paint();
   const Bn=document.querySelector(`.tk[data-t="${b}"]`);if(Bn){const L=[...Bn.querySelectorAll(".b")].slice(-m);L.forEach((x,i)=>{x.classList.add("land");x.style.animationDelay=(i*.04)+"s";});if(!full)mood(L,"joy",1000);}
   if(full){setTimeout(()=>sfx("done"),120);if(Bn){Bn.classList.add("sing");const r=Bn.getBoundingClientRect();FXC.burst(r.left+r.width/2,r.top+10,["#fff","#B8E986","#FFE38A",COL[tb[0]]],26,{sp:7,up:4});FXC.ring(r.left+r.width/2,r.top+10,"#FFF3B0",90,5);famFX(tb[0],r.left+r.width/2,r.top+10,Bn);}vib([12,40,12]);streak++;S.cb=streak;S.cbMax=Math.max(S.cbMax||0,S.cb);if(!solved(S.T)){praise(streak);if(S.cb>=2)combo(S.cb);}else{owl("spin");finale(b,S.cb);}}
   else{vib(8);streak=0;}
@@ -1861,7 +1869,7 @@ const OAKRW=[null,{fe:50},{fe:100},{unl:"leafcrown"},{fe:200},{unl:"ulu"}];
 function addLeaves(n){G.lf=(G.lf||0)+n;const s0=oakStage();G.lfTot=(G.lfTot||0)+n;const s1=oakStage();const got=[];for(let s=s0+1;s<=s1;s++){const r=OAKRW[s];if(r.fe){G.fe=(G.fe||0)+r.fe;got.push("+"+r.fe+" "+t("fe"));}if(r.unl){G.unl=G.unl||{};G.unl[r.unl]=1;got.push(t(r.unl==="ulu"?"sk_ulu":"it_leafcrown"));}}save();return {s0,s1,got};}
 function oakScreen(gain,done){const st=oakStage(),nx=OAKST[st+1],tot=G.lfTot||0,O=document.createElement("div");O.className="ov oakov";
  const pct=nx?Math.round(100*(tot-OAKST[st])/(nx-OAKST[st])):100;
- O.innerHTML=`<div class="card oakc"><b class="ct">${t("oakT")}</b><small class="oaks">${t("oakS"+Math.min(st,5))}</small><div class="oakwrap">${oakSVG(st)}</div>
+ O.innerHTML=`<div class="card oakc"><b class="ct">${t("oakT")}</b><small class="oaks">${t("oakS"+Math.min(st,5))}</small><div class="oakwrap">${oakIMG(st)}</div>
   ${gain&&gain.n?`<span class="wfe lfe">${GLEAF}<b>${t("leafN",{n:gain.n})}</b></span>`:""}${gain&&gain.r&&gain.r.got.length?`<span class="oakgift">🎁 ${gain.r.got.join(" · ")}</span>`:""}
   <div class="oakbar"><i style="width:${pct}%"></i><span>${nx?t("oakNext",{a:tot,b:nx}):t("oakMax")}</span></div>
   <div class="oakrw">${OAKRW.slice(1).map((r,i)=>`<span class="${st>i?"on":""}">${i+1}. ${r.fe?FEA+r.fe:r.unl==="ulu"?"🌳 "+t("sk_ulu"):"🍃 "+t("it_leafcrown")}</span>`).join("")}</div>
@@ -1904,7 +1912,7 @@ function mailGame(lv,done){const intro=!G.mailSeen;G.mailSeen=1;save();
    if(left<=0){items.forEach(it=>it.e.remove());end();return;}requestAnimationFrame(frame);}
   requestAnimationFrame(frame);};
  if(!intro){go();return;}
- const O=document.createElement("div");O.className="ov rov oakov";O.innerHTML=`<div class="card oakc"><div class="oakwrap sm">${oakSVG(0)}</div><b class="ct">${t("storyT")}</b><p class="story">${t("story")}</p><button type="button" class="go" id="st-go">${t("storyGo")} ✉️</button></div>`;
+ const O=document.createElement("div");O.className="ov rov oakov";O.innerHTML=`<div class="card oakc"><div class="oakwrap sm">${oakIMG(0)}</div><b class="ct">${t("storyT")}</b><p class="story">${t("story")}</p><button type="button" class="go" id="st-go">${t("storyGo")} ✉️</button></div>`;
  document.body.appendChild(O);O.querySelector("#st-go").onclick=()=>{O.remove();go();};}
 /* ---------- Bonus: Bird Race (every 10 levels) ---------- */
 function raceBird(){let best=2,bn=-1;COL.forEach((_,c)=>{const w=wear(c),n=["h","f","n"].filter(k=>w[k]).length;if(n>bn){bn=n;best=c;}});return best;}
