@@ -782,6 +782,8 @@ button:disabled{cursor:default}
 .vp0 .voakw{top:54px}
 .vfringe{left:-2px;top:345px;width:364px}
 .vshadow{top:342px;left:22px;width:316px}
+.vp0 .voakw{filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.vshadow{left:20px;top:366px;width:320px;height:50px;background:radial-gradient(ellipse at 50% 50%,rgba(8,16,6,.55),rgba(8,16,6,0) 70%)}
 
 </style>
 </head>
@@ -801,14 +803,15 @@ function vCanBuild(){const i=vActive();if(i<0)return false;const h=vState().h[i]
 function vFam(i){return t("fam"+i);}
 
 function village(focus){vState();let gift=0;if(!G.vilGift){G.vilGift=1;addLeaves(3);gift=1;}document.querySelectorAll(".vilov").forEach(e=>e.remove());const O=document.createElement("div");O.className="vilov";document.body.appendChild(O);vRender(O,focus);sfx("tap");if(gift)setTimeout(()=>{vToast(O,t("vGift"));FXC.confetti(60);sfx("win");},500);return O;}
-function vHouseHTML(i,focus,act){const V=vState(),hs=V.h[i],[x,y,w,,far]=VSLOT[i],c=VFAM[i],done=vDone(hs),lock=act>=0&&i>act;let h="";
+function vSlot(i){const s=VSLOT[i];if(!s[3])return s;const p=vOakBox(oakStage()).pt(vOakBox(oakStage()).o[i===4?"L":"R"]);return [p[0],p[1]+3,s[2],1];}
+function vHouseHTML(i,focus,act){const V=vState(),hs=V.h[i],[x,y,w,,far]=vSlot(i),c=VFAM[i],done=vDone(hs),lock=act>=0&&i>act;let h="";
  h+=`<button type="button" class="vh${lock?" lock":""}${i===act?" act":""}${focus===i?" pop":""}${far?" far":""}" data-h="${i}" style="left:${x-w/2}px;top:${y-w*1.21}px;width:${w}px">${houseIMG(c,hs)}${i===act&&!done?`<span class="vbub${vCanBuild()?" ok":""}">🔨 ${GLEAF}${vCost(i,VPARTS.findIndex(p=>hs[p]<0))}</span>`:""}${lock?`<span class="vlock">🔒</span>`:""}</button>`;
- if(done){const tr=VSLOT[i][3],aw=w*(tr?.42:.4),ax=x<180?x+w*.34:x-w*.34-aw;h+=`<span class="vad${far?" far":""}" style="left:${ax}px;top:${y-aw*1.45}px;width:${aw}px;--d:${(i*.53)%2}s"><img src="${VIMG}a${c}.webp" alt="" draggable="false"></span>`;if(G.chicks[c]){const cw=aw*.62;h+=`<span class="vchk" style="left:${x<180?ax+aw*.78:ax-cw*.78}px;top:${y-cw*1.25}px;width:${cw}px;--d:${(i*.37)%1.6}s">${chickIMG(c)}</span>`;}}
+ if(done){const tr=vSlot(i)[3],aw=w*(tr?.42:.4),ax=x<180?x+w*.34:x-w*.34-aw;h+=`<span class="vad${far?" far":""}" style="left:${ax}px;top:${y-aw*1.45}px;width:${aw}px;--d:${(i*.53)%2}s"><img src="${VIMG}a${c}.webp" alt="" draggable="false"></span>`;if(G.chicks[c]){const cw=aw*.62;h+=`<span class="vchk" style="left:${x<180?ax+aw*.78:ax-cw*.78}px;top:${y-cw*1.25}px;width:${cw}px;--d:${(i*.37)%1.6}s">${chickIMG(c)}</span>`;}}
  return h;}
 function vRender(O,focus){O.style.setProperty("--vs",Math.min(innerWidth/360,innerHeight/640));const V=vState(),st=oakStage(),act=vActive();
  const pg=focus!=null?vDist(focus):act>=0?vDist(act):(O._pg||0),d1=act<0||act>=6;
  let h=`<div class="vpages">`;
- VDIST.forEach(([a,b],d)=>{h+=`<section class="vpage vp${d}${d&&!d1?" dlock":""}"><div class="vscene">${d===0?`<i class="vshadow"></i><div class="voakw"><img src="${vOakImg(st)}" alt="" draggable="false"></div><img class="vfringe" src="${VIMG}fringe.webp" alt="">`:`<div class="vmoon"></div>`}`;
+ VDIST.forEach(([a,b],d)=>{h+=`<section class="vpage vp${d}${d&&!d1?" dlock":""}"><div class="vscene">${d===0?(()=>{const B=vOakBox(st);return `<i class="vshadow"></i><div class="voakw" style="left:${B.l}px;top:${B.tp}px;width:${VOW}px"><img src="${vOakImg(st)}" alt="" draggable="false"></div>`;})():`<div class="vmoon"></div>`}`;
   for(let i=a;i<b;i++)h+=vHouseHTML(i,focus,act);
   h+=`</div>${d&&!d1?`<div class="vdl"><b>🔒 ${t("dist1")}</b><small>${t("dLock")}</small></div>`:""}</section>`;});
  h+=`</div><div class="vtop"><button type="button" class="vx" aria-label="close">✕</button><b class="vtt">${t("vil")}</b><span class="vlf">${GLEAF}<b>${G.lf||0}</b></span></div>
@@ -1107,7 +1110,11 @@ const VIMG="img/v/";
 const VHN=["red","yellow","blue","green","purple","orange","pink","cyan","white","maroon","brown","lime"];
 const VREV=[0,34,60,84,100];               /* % of the finished house revealed per built step (bottom-up) */
 const vStep=hs=>VPARTS.filter(p=>hs[p]>=0).length;
-function vOakImg(st){return VIMG+(st>=4?"oak3":st>=2?"oak2":"oak1")+".webp";}
+const VOAK={1:{ar:.967,L:[.25,.477],R:[.805,.506]},2:{ar:1.064,L:[.264,.457],R:[.78,.44]},3:{ar:1.028,L:[.212,.53],R:[.814,.542]}};
+const VOW=318,VOB=396;
+const vOakK=st=>st>=4?3:st>=2?2:1;
+function vOakImg(st){return VIMG+"oak"+vOakK(st)+".webp";}
+function vOakBox(st){const o=VOAK[vOakK(st)],h=VOW*o.ar,l=180-VOW/2,tp=VOB-h;return {l,tp,h,o,pt:f=>[l+f[0]*VOW,tp+f[1]*h]};}
 function scaffSVG(rv){const y=118-rv*1.06;
  return `<svg class="hsc" viewBox="0 0 100 120" preserveAspectRatio="none"><g stroke="#6B4423" stroke-width="3.2" stroke-linecap="round"><path d="M8 118V${Math.max(16,y-22)}M92 118V${Math.max(16,y-22)}"/><path d="M8 ${y+18}L92 ${Math.min(118,y+44)}M92 ${y+18}L8 ${Math.min(118,y+44)}" stroke-width="2" opacity=".75"/></g><rect x="3" y="${y-3}" width="94" height="6" rx="2" fill="#C98E4E" stroke="#6B4423" stroke-width="1.6"/><path d="M14 ${y-3}v6M30 ${y-3}v6M46 ${y-3}v6M62 ${y-3}v6M78 ${y-3}v6" stroke="#8A5A2C" stroke-width="1"/></svg>`;}
 /* step 0: ruin · 1-3: finished house rising from the bottom with scaffolding · 4: finished */
