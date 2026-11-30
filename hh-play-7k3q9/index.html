@@ -657,6 +657,13 @@ button:disabled{cursor:default}
 .lgb.on{background:linear-gradient(180deg,#FFE38A,#FFB020);color:#2A1204;box-shadow:0 2px 0 #8A4A08}
 .lgb:last-child:nth-child(odd){grid-column:span 2}
 .bs .fz{stroke-width:.6}
+/* title: tree + missions sit in the top row so they never cover the logo */
+.t-top{gap:10px;padding:0 14px;box-sizing:border-box}
+.t-top #t-lang{margin-left:auto}
+.disc.oakdisc,.disc.msdisc{position:relative;left:auto;top:auto;width:46px;height:46px;z-index:3}
+.disc.oakdisc{padding:3px}
+.disc.msdisc{font-size:21px}
+.disc .nb2{transform:scale(.85);transform-origin:top right}
 
 /* ===== Kuş Köyü ===== */
 .vstar{animation:vtw 2.4s ease-in-out infinite alternate;animation-delay:var(--d)}
@@ -1547,8 +1554,8 @@ function renderTitle(){const E=$("title");E.innerHTML=titleHTML();show("title");
  $("t-play").onclick=()=>{sfx("tap");if(!resume()||S.lv!==lvMax())startLevel(lvMax());openGame();};
  $("t-map").onclick=()=>{sfx("tap");if(!S&&!resume())startLevel(lvMax());openGame();setTimeout(levelPicker,50);};
  $("t-shop").onclick=()=>{sfx("tap");shop();};
- {const b=document.createElement("button");b.className="disc oakdisc";b.id="t-oak";b.setAttribute("aria-label",t("oakT"));b.innerHTML=oakSVG(oakStage())+(vCanBuild()?`<i class="nb2">🔨</i>`:"");E.appendChild(b);b.onclick=()=>{village();};}
- {const b=document.createElement("button");b.className="disc msdisc";b.id="t-ms";b.innerHTML=`📋${msReady()?`<i class="nb2">${msReady()}</i>`:""}`;E.appendChild(b);b.onclick=()=>{sfx("tap");missionPanel();};}
+ {const b=document.createElement("button");b.className="disc oakdisc";b.id="t-oak";b.setAttribute("aria-label",t("oakT"));b.innerHTML=oakSVG(oakStage())+(vCanBuild()?`<i class="nb2">🔨</i>`:"");$("t-snd").after(b);b.onclick=()=>{village();};}
+ {const b=document.createElement("button");b.className="disc msdisc";b.id="t-ms";b.innerHTML=`📋${msReady()?`<i class="nb2">${msReady()}</i>`:""}`;$("t-oak").after(b);b.onclick=()=>{sfx("tap");missionPanel();};}
  setTimeout(()=>{if($("title")&&!document.querySelector(".oakov"))dailyPop();},500);
  $("t-snd").onclick=()=>{G.snd=sndOn()?0:1;save();renderTitle();};
  $("t-lang").onclick=()=>{sfx("tap");langPick();};}
