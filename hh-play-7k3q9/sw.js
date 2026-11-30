@@ -1,6 +1,6 @@
 // Hoot Hollow offline cache. Bump VERSION on every release.
-const VERSION="hh-v0.20.0-dev";
-const CORE=["./","./index.html","./privacy.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png"];
+const VERSION="hh-v0.21.0-dev";
+const CORE=["./","./index.html","./privacy.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png",...["bg","oak1","oak2","oak3","nest","h_ruin","h_red","h_yellow","h_blue","h_green","h_purple","h_orange","c0","c1","c2","c3","c4","c5","a0","a1","a2","a3","a4","a5"].map(n=>"./img/v/"+n+".webp")];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;
