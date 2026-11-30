@@ -656,6 +656,7 @@ button:disabled{cursor:default}
 .lgb{padding:12px 6px;border-radius:14px;background:rgba(40,20,6,.45);box-shadow:inset 0 0 0 2px rgba(255,220,170,.2);color:#FFF6DA;font:600 15px/1.1 Fredoka,"Noto Sans JP","Noto Sans KR",sans-serif}
 .lgb.on{background:linear-gradient(180deg,#FFE38A,#FFB020);color:#2A1204;box-shadow:0 2px 0 #8A4A08}
 .lgb:last-child:nth-child(odd){grid-column:span 2}
+.bs .fz{stroke-width:.6}
 
 /* ===== Kuş Köyü ===== */
 .vstar{animation:vtw 2.4s ease-in-out infinite alternate;animation-delay:var(--d)}
@@ -1228,6 +1229,25 @@ const FXC={cv:null,g:null,P:[],R:[],raf:0,dpr:1,
 
 /* ---------- birds ---------- */
 const COL=["#F0363F","#FFD21F","#2F7BFF","#3CC24A","#9150E6","#FF8A1F","#FF6FB5","#20C9D9","#F4F4F4","#9E1E50","#8B5A2B","#B8E04A"];
+/* family signatures (match the village characters); a worn shop item in the same slot replaces it */
+const SIG=[
+ {hc:1,h:'<path d="M8.4 12.8c2.6-6.4 20.6-6.4 23.2 0-7.4-2.4-15.8-2.4-23.2 0z" fill="#D9B27A" stroke="#8A6236" stroke-width=".7"/><path d="M30.8 11.8l4.6 1-3.2 3z" fill="#D9B27A" stroke="#8A6236" stroke-width=".6"/><circle cx="14" cy="9.6" r=".8" fill="#fff" opacity=".7"/><circle cx="24" cy="9" r=".8" fill="#fff" opacity=".7"/>',
+  f:'<path d="M7.4 15.6L32.6 12.6" stroke="#1A1210" stroke-width="1.2"/><ellipse cx="14.6" cy="19.2" rx="5.5" ry="5.1" fill="#1E1614"/><path d="M12.6 17.4l4 3.6M16.6 17.4l-4 3.6" stroke="#6A5A54" stroke-width=".9" stroke-linecap="round"/>'},
+ {},
+ {hc:1,h:'<path d="M8.6 13.2c0-6.2 5-9.6 11.4-9.6s11.4 3.4 11.4 9.6z" fill="#22284A"/><path d="M3.4 13.8c2.2-1.6 5.4-1.8 7.8-.6l-.5 1.5c-2.6-.5-5-.2-7.3.6z" fill="#E23B3B"/><path d="M20 5.8l.9 1.9 2 .2-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.2z" fill="#FFC83A"/>',
+  n:'<path d="M11.4 30.6q8.6 5.2 17.2 0" fill="none" stroke="#F2C230" stroke-width="1.5" stroke-dasharray="1.5 .7"/><circle cx="20" cy="34.4" r="2.2" fill="#F2C230" stroke="#B88A10" stroke-width=".5"/><path d="M20 33.2v2.4" stroke="#B88A10" stroke-width=".6"/>'},
+ {hc:1,h:'<rect x="12.6" y="0.6" width="14.8" height="9.6" rx="1.2" fill="#1E1C22"/><rect x="12.6" y="6.9" width="14.8" height="2.2" fill="#C8202A"/><ellipse cx="20" cy="10.4" rx="11" ry="2" fill="#1E1C22"/><path d="M14 1.6v4.6" stroke="#fff" stroke-width=".6" opacity=".25"/>',
+  f:'<path d="M20 26.2c-1.6-1.4-4.4-1.7-6.2-.5-1.2.8-2.6.6-3-.4.2 2.7 3 3.9 5.6 3.1 1.6-.4 2.8-1.2 3.6-2.2.8 1 2 1.8 3.6 2.2 2.6.8 5.4-.4 5.6-3.1-.4 1-1.8 1.2-3 .4-1.8-1.2-4.6-.9-6.2.5z" fill="#6B3E1E"/>'},
+ {},
+ {h:'<g transform="translate(27.4 7.6)"><circle cy="-2.4" r="2" fill="#fff"/><circle cx="2.3" cy="-.7" r="2" fill="#fff"/><circle cx="1.4" cy="2" r="2" fill="#fff"/><circle cx="-1.4" cy="2" r="2" fill="#fff"/><circle cx="-2.3" cy="-.7" r="2" fill="#fff"/><circle r="1.6" fill="#FFC83A"/></g>'},
+ {h:'<path d="M17.4 6.2l-4.6-2.8v5.8zM17.4 6.2l4.6-2.8v5.8z" fill="#B65CD6" stroke="#8E3AB0" stroke-width=".5"/><circle cx="17.4" cy="6.2" r="1.3" fill="#8E3AB0"/>',
+  n:'<path d="M6.6 30.4c2.8 2.6 4.8 1.2 6.8 3.2 2-2 4.4-.4 6.6 1.6 2.2-2 4.6-3.6 6.6-1.6 2-2 4-.6 6.8-3.2-1.2 4.4-6.4 7.6-13.4 7.6s-12.2-3.2-13.4-7.6z" fill="#FFD0E6" stroke="#F28AB8" stroke-width=".6"/>'},
+ {hc:1,h:'<path d="M9.6 11.6c.6-4.2 4.8-6.6 10.4-6.6s9.8 2.4 10.4 6.6c-6.8-1.6-14-1.6-20.8 0z" fill="#fff" stroke="#C9D4E0" stroke-width=".6"/><path d="M9.4 11.7c6.8-1.8 14.4-1.8 21.2 0l-.3 1.9c-6.8-1.6-13.8-1.6-20.6 0z" fill="#2F5FD0"/>',
+  n:'<path d="M8.8 28.2l11.2 4 11.2-4-1.2 3.6L20 35.2l-10-3.4z" fill="#24408E"/><path d="M17.4 32.2l2.6 4.4 2.6-4.4z" fill="#E23B3B"/>'},
+ {n:'<path d="M20 29.6v7" stroke="#C9CED6" stroke-width=".5"/><circle cx="17.6" cy="31.2" r=".9" fill="#9AA3B0"/><circle cx="22.4" cy="31.2" r=".9" fill="#9AA3B0"/><circle cx="17.6" cy="34.2" r=".9" fill="#9AA3B0"/><circle cx="22.4" cy="34.2" r=".9" fill="#9AA3B0"/>'},
+ {n:'<path d="M5.4 23.6c.8 5.2 3.6 9.2 7.6 11.6l1.2-8.4zM34.6 23.6c-.8 5.2-3.6 9.2-7.6 11.6l-1.2-8.4z" fill="#1E1C22"/><path d="M13 28.8q7 4.2 14 0" fill="none" stroke="#C8CCD4" stroke-width=".7"/><path d="M18.3 31.6h3.4L20 34.6z" fill="#3CC24A" stroke="#1E7A2A" stroke-width=".4"/>'},
+ {n:'<path d="M12.6 27.6q7.4 3.4 14.8 0" fill="none" stroke="#5A3418" stroke-width=".8"/><rect x="15.4" y="29.6" width="3.6" height="4.6" rx="1.1" fill="#2A2A2A"/><rect x="21" y="29.6" width="3.6" height="4.6" rx="1.1" fill="#2A2A2A"/><rect x="18.8" y="30.6" width="2.4" height="1.8" fill="#4A4A4A"/><circle cx="17.2" cy="33.4" r=".9" fill="#8FC4E8"/><circle cx="22.8" cy="33.4" r=".9" fill="#8FC4E8"/><path d="M7.4 16.4c1.6 6 1.8 11.4.8 16.6" stroke="#7A4A22" stroke-width="1.7" fill="none" stroke-linecap="round"/>'},
+ {h:'<path d="M5.8 13.6c8-3.6 20.4-3.6 28.4 0l-.6 2.6c-8-3.2-19.2-3.2-27.2 0z" fill="#fff"/><path d="M6 14.4c8-3.3 20-3.3 28 0" stroke="#E23B3B" stroke-width=".9" fill="none"/><path d="M6.3 15.6c8-3.1 19.4-3.1 27.4 0" stroke="#2F5FD0" stroke-width=".9" fill="none"/>'}];
 function bird(c,cls,ov){const cr=[
  '<path d="M16.6 9.2c-2.6-3.4-2.2-6.6-.4-8 .2 3 1.4 5 3 7zM19.4 8c-.4-4.2 1.4-6.6 3.8-7.2-.8 2.4-.8 4.8-.6 7.4zM22.6 9c1.6-3.4 4.6-4.6 7-3.8-2 1-3.4 2.6-4.4 4.8z"/>',
  '<path d="M18.4 8.4c-2-4.2.6-8.2 4.6-8 3.2.2 3.4 4.4.4 4.6-1.6.1-2.4-1.2-1.4-2.2-1.8.4-2.4 2.8-1 5.6z"/>',
@@ -1241,10 +1261,10 @@ function bird(c,cls,ov){const cr=[
  '<path d="M17.8 9.2c-2.4-2-3-4.8-1.6-6.6.4 1.8 1.4 3.4 3 4.6zM19.6 8.2c-1-3.6.2-6.6 2.8-7.8-.4 2.4 0 4.8 1.2 7zM22.4 9.2c1-2.6 3.2-4 5.6-3.8-1.6 1-2.8 2.4-3.4 4.4z"/><circle cx="16.2" cy="2.6" r="1.1" fill="#fff" opacity=".85"/><circle cx="22.4" cy=".9" r="1.1" fill="#fff" opacity=".85"/><circle cx="27.9" cy="5.4" r="1.1" fill="#fff" opacity=".85"/>',
  '<path d="M19.6 7.6c-.4-1.6-.2-3 .6-4.2" fill="none" stroke="#5E3A1E" stroke-width="1.2" stroke-linecap="round"/><path d="M20.4 4.2c1-3.4 4.6-4.8 8.4-3.6-1 3.6-4.6 5.2-8.4 3.6z" fill="#5FC04A"/>',
  '<path d="M15 9.4c-1-3.2.6-5.8 3-6.4-.4 2.2 0 4.2 1 6zM21 8.6c.4-3.6 3-5.6 6-5.2-1.4 1.6-2 3.6-1.8 5.8z"/>'][c%12];
- const hw=Object.assign({},wear(c),ov||{}).h;
+ const hw=Object.assign({},wear(c),ov||{}).h||SIG[c%12].hc;
  return `<svg viewBox="0 0 40 40" class="bs${cls?" "+cls:""}" style="--c:${COL[c]}" aria-hidden="true">${hw?"":`<g class="cr">${cr}</g>`}
  <path class="wl" d="M6.2 21.5c-3.6.2-5.6 4-4.4 7.2 3.6-.2 6.2-2.6 6.6-6z"/><path class="wr" d="M33.8 21.5c3.6.2 5.6 4 4.4 7.2-3.6-.2-6.2-2.6-6.6-6z"/>
- <circle cx="20" cy="22" r="15.6" class="bd"/><ellipse cx="20" cy="29.2" rx="10.4" ry="7.2" class="bl"/><circle cx="20" cy="22" r="15.6" fill="url(#kyShade)"/>
+ <circle cx="20" cy="22" r="15.6" class="bd"/><ellipse cx="20" cy="29.2" rx="10.4" ry="7.2" class="bl"/><circle cx="20" cy="22" r="15.6" fill="url(#kyShade)"/><path class="bd fz" d="M4.8 21.4c-1.6-.8-2.2-2.6-1.4-4 .2 1.4 1 2.2 2 2.6zM35.2 21.4c1.6-.8 2.2-2.6 1.4-4-.2 1.4-1 2.2-2 2.6zM18.4 6.8c-.4-1.6.2-2.8 1.4-3.4-.2 1.2.2 2.2 1 3z"/><path d="M15.6 31.2l1.6 1.3 1.6-1.3M21.2 31.2l1.6 1.3 1.6-1.3M18.4 33.6l1.6 1.3 1.6-1.3" fill="none" stroke="rgba(60,30,10,.16)" stroke-width=".7" stroke-linecap="round"/>
  <ellipse cx="10.6" cy="25.4" rx="3" ry="1.8" fill="#FF7896" opacity=".42"/><ellipse cx="29.4" cy="25.4" rx="3" ry="1.8" fill="#FF7896" opacity=".42"/>
  <g class="ey"><circle cx="14.6" cy="19" r="5" fill="#fff"/><circle cx="25.4" cy="19" r="5" fill="#fff"/><circle cx="15.4" cy="19.6" r="2.7" fill="#2A1A10"/><circle cx="24.6" cy="19.6" r="2.7" fill="#2A1A10"/><circle cx="16.3" cy="18.5" r="1" fill="#fff"/><circle cx="25.5" cy="18.5" r="1" fill="#fff"/></g>
  <g class="fh"><circle cx="14.6" cy="19" r="5" fill="#fff"/><circle cx="25.4" cy="19" r="5" fill="#fff"/><path class="ink hp" d="M11.4 20.4q3.2-4 6.4 0M22.2 20.4q3.2-4 6.4 0" fill="none" stroke-width="2" stroke-linecap="round"/></g>
@@ -1304,7 +1324,7 @@ const ITEMS={
   cape:[500,1,'<path d="M8.6 29.4c-1.4 3.4-3.6 6.4-6.6 8.6 6.4 1.4 11.6.4 18-1.6 6.4 2 11.6 3 18 1.6-3-2.2-5.2-5.2-6.6-8.6-7 3.8-15.8 3.8-22.8 0z" fill="#C62E3E" stroke="#6E0E1A" stroke-width="1" stroke-linejoin="round"/><path d="M8.6 29.4c7 3.8 15.8 3.8 22.8 0l.6 1.8c-7.4 4-16.6 4-24 0z" fill="#F4F0E6" stroke="#9A8A6A" stroke-width=".6"/><g fill="#1A1420"><circle cx="12" cy="31.6" r=".5"/><circle cx="16" cy="32.6" r=".5"/><circle cx="24" cy="32.6" r=".5"/><circle cx="28" cy="31.6" r=".5"/></g><circle cx="20" cy="33.4" r="2" fill="#FFD23F" stroke="#8A5A10" stroke-width=".8"/>'],
   gold:[10,2,'<path d="M8.4 22.4l9 11.4M31.6 22.4l-9 11.4" stroke="#E5484D" stroke-width="3.2" stroke-linecap="round"/><path d="M8.4 22.4l9 11.4M31.6 22.4l-9 11.4" stroke="#2F7BFF" stroke-width="1" stroke-linecap="round"/><circle cx="20" cy="34" r="6.4" fill="#FFE38A" opacity=".4"/><circle cx="20" cy="34" r="5.2" fill="#FFC21F" stroke="#9A5A08" stroke-width="1.1"/><circle cx="20" cy="34" r="3.8" fill="none" stroke="#FFF3C4" stroke-width=".7" opacity=".8"/><path d="M20 30.8l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#FFF8DC" stroke="#C9840A" stroke-width=".4"/><path d="M27.6 30.2l.8-2 .8 2 2 .8-2 .8-.8 2-.8-2-2-.8z" fill="#fff"/>']}};
 const wear=c=>(G.wear&&G.wear[c])||{};
-const ACC=(c,ov)=>{const w=Object.assign({},wear(c),ov||{});return ["n","f","h"].map(k=>w[k]&&ITEMS[k][w[k]]?ITEMS[k][w[k]][2]:"").join("");};
+const ACC=(c,ov)=>{const w=Object.assign({},wear(c),ov||{}),sg=SIG[c%12];return ["n","f","h"].map(k=>w[k]&&ITEMS[k][w[k]]?ITEMS[k][w[k]][2]:(sg[k]||"")).join("");};
 const fullSet=c=>{const w=wear(c);return !!(w.h&&w.f&&w.n);};
 const SKINS={oak:[0,"brightness(1)","#6B5C49"],birch:[300,"grayscale(.55) brightness(1.75) contrast(.95)","#D8D2C4"],cherry:[450,"sepia(.5) hue-rotate(-40deg) saturate(2.2) brightness(1.1)","#B8586A"],moon:[600,"sepia(.5) hue-rotate(170deg) saturate(1.8) brightness(1.25)","#6C8CC8"],gold:[15,"sepia(1) saturate(3.2) brightness(1.3) hue-rotate(-6deg)","#D9A52A"],ulu:[-1,"sepia(.6) saturate(2.4) brightness(1.35) hue-rotate(10deg) drop-shadow(0 0 6px rgba(255,210,63,.7))","#C9B040"]};
 const VINE=(()=>{const turns=4,H=168,step=(H-10)/turns;let back="",front="",hi="",leaves="",curls="";
