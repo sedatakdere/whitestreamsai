@@ -835,11 +835,6 @@ button:disabled{cursor:default}
 .vperk{margin:8px 4px 2px;padding:10px 12px;border-radius:14px;background:rgba(255,225,74,.13);border:1.5px solid rgba(255,225,74,.45);display:flex;flex-direction:column;gap:3px;text-align:left}
 .vperk b{color:#FFE14A;font:600 14px Fredoka,sans-serif}.vperk span{color:#FFF3D6;font:500 14px/1.3 Fredoka,sans-serif}
 @media (prefers-reduced-motion:reduce){.vff,.vwat,.vlant,.vsmk i,.vgift{animation:none}}
-.vad.flying img,.vchk.flying .chimg{animation:vflap .13s ease-in-out infinite alternate!important}
-@keyframes vflap{from{transform:scale(1.04,.94)}to{transform:scale(.96,1.06) translateY(-2px)}}
-.vad.flying,.vchk.flying{z-index:40!important;filter:drop-shadow(0 14px 6px rgba(0,0,0,.3))}
-.vflk{position:absolute;z-index:1;width:22px;pointer-events:none;opacity:.92}.vflk img{width:100%;display:block;animation:vflap .12s ease-in-out infinite alternate}
-.vp0 .voakw{z-index:1}.vflk{z-index:0}
 
 </style>
 </head>
@@ -914,7 +909,7 @@ function vRender(O,focus){O.style.setProperty("--vs",Math.min(innerWidth/360,inn
  P.onscroll=()=>{const d=Math.round(P.scrollLeft/Math.max(1,P.clientWidth));if(d!==O._pg){O._pg=d;tabs.forEach((b,k)=>b.classList.toggle("on",k===d));}};
  tabs.forEach(b=>b.onclick=()=>{sfx("tap");P.scrollTo({left:+b.dataset.d*P.clientWidth,behavior:"smooth"});});
  O.querySelector(".vx").onclick=()=>{sfx("tap");O.remove();if($("title"))renderTitle();};
- vLife(O);O.querySelectorAll(".vgift").forEach(b=>b.onclick=e=>{e.stopPropagation();vGiftOpen(O,+b.dataset.g,b);});
+ O.querySelectorAll(".vgift").forEach(b=>b.onclick=e=>{e.stopPropagation();vGiftOpen(O,+b.dataset.g,b);});
  O.querySelectorAll(".vad").forEach(b=>b.onclick=()=>vSay(O,b,FAMSAY[+b.dataset.c%12]));O.querySelectorAll(".vchk").forEach(b=>b.onclick=()=>vSay(O,b,"♪ tweet!"));
  O.querySelectorAll(".vh").forEach(b=>b.onclick=()=>{const i=+b.dataset.h,a=vActive();if(a>=0&&i>a){sfx("bad");vToast(O,a<6&&i>=6?t("dLock"):t("vLocked",{f:vFam(a)}));return;}vPanel(O,i);});}
 function vToast(O,txt){O.querySelectorAll(".vtst").forEach(e=>e.remove());const d=document.createElement("div");d.className="vtst";d.textContent=txt;O.appendChild(d);setTimeout(()=>d.remove(),2400);}
@@ -1250,32 +1245,6 @@ function vAmbient(d,st){let h="";const n=LITE?5:14;
  if(d===0&&st>=4&&!LITE)h+=`<i class="vlant"></i>`;
  return h;}
 function vSmoke(x,y,w,i){if(LITE)return "";const cx=x+w*.13,cy=y-w*1.21+w*.1;return `<span class="vsmk" style="left:${cx}px;top:${cy}px;--d:${(i*.7)%2.4}s"><i></i><i></i><i></i></span>`;}
-/* ===== birds that live: wander, visit neighbours, flocks in the sky ===== */
-function vLife(O){clearInterval(O._life);if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
- const tick=()=>{if(!O.isConnected){clearInterval(O._life);return;}if(document.hidden||O.querySelector(".vpan,.vhatch"))return;
-  const pg=O.querySelectorAll(".vpage")[O._pg||0];if(!pg)return;const birds=[...pg.querySelectorAll(".vad,.vchk")].filter(b=>!b._busy);
-  const r=Math.random();
-  if(r<.12&&!LITE)vFlock(pg);
-  else if(r<.30&&birds.length){const a=birds.filter(b=>b.classList.contains("vad"));const b=a[(Math.random()*a.length)|0];if(b)vVisit(pg,b);}
-  else if(birds.length){const b=birds[(Math.random()*birds.length)|0];vWander(b);}};
- O._life=setInterval(tick,LITE?3600:1700);setTimeout(tick,600);}
-function vMove(el,kf,dur){el._busy=1;const a=el.animate(kf,{duration:dur,easing:"linear",fill:"forwards"});a.onfinish=()=>{el._busy=0;};return a;}
-function vWander(el){const x0=el._dx||0,f0=el._f||1,lim=el.classList.contains("vchk")?26:34;let nx=x0+(Math.random()<.5?-1:1)*(12+Math.random()*22);nx=Math.max(-lim,Math.min(lim,nx));
- const f=nx<x0?-1:1,steps=Math.max(2,Math.round(Math.abs(nx-x0)/9)),kf=[];
- for(let k=0;k<=steps;k++){const x=x0+(nx-x0)*k/steps;kf.push({transform:`translate(${x}px,0) scaleX(${f})`,offset:k/steps});if(k<steps)kf.push({transform:`translate(${x+(nx-x0)/steps/2}px,-7px) scaleX(${f})`,offset:(k+.5)/steps});}
- kf[0].transform=`translate(${x0}px,0) scaleX(${f0})`;el._dx=nx;el._f=f;vMove(el,kf,steps*230);}
-function vVisit(pg,el){const hs=[...pg.querySelectorAll(".vh:not(.lock)")];if(hs.length<2)return;const me=el.getBoundingClientRect(),q=pg.querySelector(".vscene").getBoundingClientRect(),sc=q.width/360;
- const tg=hs[(Math.random()*hs.length)|0].getBoundingClientRect();const dx=((tg.left+tg.width*(Math.random()<.5?.15:.85))-(me.left+me.width/2))/sc,dy=((tg.bottom-tg.height*.04)-me.bottom)/sc;
- if(Math.abs(dx)<30&&Math.abs(dy)<20)return vWander(el);
- const x0=el._dx||0,f=dx<0?-1:1,up=Math.min(-60,dy-50);el.classList.add("flying");
- const go=[{transform:`translate(${x0}px,0) scaleX(${f})`},{transform:`translate(${x0}px,-10px) scaleX(${f}) rotate(${-f*6}deg)`,offset:.1},{transform:`translate(${x0+dx*.5}px,${up}px) scaleX(${f}) rotate(${f*4}deg)`,offset:.5},{transform:`translate(${x0+dx}px,${dy-8}px) scaleX(${f})`,offset:.9},{transform:`translate(${x0+dx}px,${dy}px) scaleX(${f})`}];
- const a=vMove(el,go,1500);el._busy=1;a.onfinish=()=>{el.classList.remove("flying");setTimeout(()=>{if(!el.isConnected)return;el.classList.add("flying");
-  const offs=[0,.1,.5,.9,1],back=go.slice().reverse().map((k,i)=>({transform:k.transform.replace(/scaleX\(-?1\)/,`scaleX(${-f})`),offset:offs[i]}));
-  const b=vMove(el,back,1500);el._busy=1;b.onfinish=()=>{el.classList.remove("flying");el._busy=0;el._f=-f;};},2600+Math.random()*2500);};}
-function vFlock(pg){const hatched=Object.keys(G.chicks||{}).map(Number);const cols=hatched.length?hatched:[0,1,2,3];const dir=Math.random()<.5?1:-1,y=30+Math.random()*120,sc=pg.querySelector(".vscene");if(!sc)return;
- const n=3+((Math.random()*2)|0);for(let k=0;k<n;k++){const d=document.createElement("span");d.className="vflk";const c=cols[(Math.random()*cols.length)|0];d.innerHTML=`<img src="${VIMG}a${c}.webp" alt="">`;
-  const yy=y+(k%2?14:0)+k*4,x0=dir>0?-40-k*26:400+k*26,x1=dir>0?420+k*10:-60-k*10;d.style.cssText=`left:0;top:${yy}px`;sc.appendChild(d);
-  const a=d.animate([{transform:`translate(${x0}px,0) scaleX(${dir})`},{transform:`translate(${(x0+x1)/2}px,-18px) scaleX(${dir})`},{transform:`translate(${x1}px,6px) scaleX(${dir})`}],{duration:6500+k*300,delay:k*180,easing:"linear"});a.onfinish=()=>d.remove();}}
 
 "use strict";
 /* ============================================================
