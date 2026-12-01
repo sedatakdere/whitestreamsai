@@ -878,6 +878,8 @@ button:disabled{cursor:default}
 .vbnt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.vbnt b{color:#FFE14A;font:400 17px/1.1 "Titan One",sans-serif}.vbnt small{color:#FFF3D6;font:600 12.5px/1.25 Fredoka,sans-serif}
 .vbng{border:0;border-radius:12px;padding:10px 12px;background:linear-gradient(#FFD86A,#FFB020);color:#3A1A06;font:700 14px Fredoka,sans-serif;box-shadow:0 3px 0 #B86E10;white-space:nowrap}
 .vbnx{border:0;background:none;color:#E8D8B8;font-size:16px;padding:4px 6px;align-self:flex-start}
+.vbub.vtim,.vbub.vrdy{top:-50px;z-index:8}
+.vh .vbat{z-index:5}
 
 </style>
 </head>
@@ -1241,8 +1243,8 @@ function villageBG(g){const r=vRand(42),u="B"+Math.round(g*100);
  return s+`</svg>`;}
 
 /* ===== Usta kuş: timed construction with a builder bird ===== */
-const VB_MIN=[2,5,10,20];
-const vbDur=(i,pi)=>Math.round(VB_MIN[pi]*(1+i*.5)*60)*1e3;
+const VB_MIN=[5,15,30,60];
+const vbDur=(i,pi)=>Math.round(VB_MIN[pi]*(1+i*.4)*60)*1e3;
 const HG_MS=15*60e3;
 const vbReady=()=>!!(G.vb&&Date.now()>=G.vb.end);
 const vbLeft=()=>G.vb?Math.max(0,G.vb.end-Date.now()):0;
