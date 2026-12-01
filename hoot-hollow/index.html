@@ -1,36 +1,233 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hoot Hollow · Bird Sort Puzzle</title>
-<meta name="description" content="Hoot Hollow: a cozy night-forest bird sort puzzle by White Streams.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hoot Hollow · Sort the birds. Grow the village.</title>
+<meta name="description" content="Hoot Hollow is a cozy night-forest bird sort puzzle. Fill the nests, earn golden leaves, rebuild twelve bird family homes and bring the Great Oak back to life.">
+<meta property="og:title" content="Hoot Hollow · Sort the birds. Grow the village.">
+<meta property="og:description" content="A cozy bird sort puzzle with a village to rebuild, eggs to hatch and twelve bird families to meet.">
+<meta property="og:image" content="https://whitestreamsai.com/hoot-hollow/og.jpg">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141A44">
 <link rel="icon" href="/favicon.png">
+<link rel="preload" as="image" href="a/hero.webp" media="(min-width:701px)">
+<link rel="preload" as="image" href="a/hero-m.webp" media="(max-width:700px)">
 <style>
+@font-face{font-family:"Titan One";src:url(/fonts/titan-one.woff) format("woff");font-display:swap}
+@font-face{font-family:Fredoka;src:url(/fonts/fredoka.woff) format("woff");font-weight:300 700;font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:#F2F6F3;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-background:radial-gradient(38% 22% at 82% 8%,rgba(255,244,214,.22) 0%,transparent 70%),linear-gradient(180deg,#0B1426 0%,#102340 34%,#123A35 72%,#0B2419 100%)}
-main{max-width:680px;margin:0 auto;padding:60px 22px 40px;text-align:center}
-img{width:140px;height:140px;border-radius:32px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
-h1{font-size:38px;margin:22px 0 4px}
-.sub{color:#FFD86A;font-weight:600;letter-spacing:1px;margin:0}
-p{color:#CFDCD4}
-ul{text-align:left;max-width:460px;margin:28px auto;padding:0;list-style:none}
-li{padding:10px 14px 10px 34px;position:relative;margin:8px 0;border-radius:14px;background:rgba(255,255,255,.06)}
-.pill{display:inline-block;margin-top:10px;padding:8px 18px;border-radius:99px;background:rgba(158,224,106,.15);color:#9EE06A;font-weight:600}
-footer{color:#A9B8B0;font-size:14px;text-align:center;padding:20px 22px 50px}
-a{color:#9EE06A}
-li:before{content:"";position:absolute;left:14px;top:19px;width:9px;height:9px;border-radius:50%;background:#FFD86A}
+html{scroll-behavior:smooth}
+body{margin:0;color:#FFF6E4;font:17px/1.55 Fredoka,system-ui,sans-serif;background:#120F33;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:#FFE14A}
+.t{font-family:"Titan One",Fredoka,sans-serif;font-weight:400;letter-spacing:.5px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:#1B1838 url(a/hero.webp) center 40%/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,15,51,.1) 0%,rgba(18,15,51,0) 45%,rgba(18,15,51,.55) 72%,rgba(18,15,51,.92) 90%,#120F33 100%);pointer-events:none}
+.hero .in{position:relative;z-index:2;text-align:center;padding:0 22px 6vh;max-width:820px}
+.logo{margin:0;line-height:.86;transform:rotate(-3deg)}
+.logo span{display:block;font-size:clamp(58px,7.4vw,108px);-webkit-text-stroke:clamp(7px,1vw,12px) #3A1A06;paint-order:stroke fill;text-shadow:0 .07em 0 #3A1A06,0 .14em .2em rgba(0,0,0,.45)}
+.logo span:first-child{color:#FFE14A;margin-right:.6em}.logo span:last-child{color:#8FE05A;margin-left:.5em}
+.tag{margin:16px 0 6px;font-size:clamp(22px,3.2vw,32px);font-weight:600;text-shadow:0 3px 0 #3A1A06,0 6px 20px rgba(0,0,0,.6)}
+.sub{margin:0 auto 26px;max-width:600px;color:#FFF0D2;font-size:18px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.cta{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border-radius:999px;background:linear-gradient(#FFE07A,#FFB020);color:#3A1A06;font-weight:700;font-size:19px;text-decoration:none;box-shadow:0 6px 0 #B86E10,0 14px 30px rgba(0,0,0,.4);transition:transform .15s}
+.cta:hover{transform:translateY(-2px)}.cta:active{transform:translateY(3px);box-shadow:0 3px 0 #B86E10}
+.cta small{display:block;font-size:12px;font-weight:600;opacity:.75;letter-spacing:1px;text-transform:uppercase;line-height:1}
+.cta b{display:block;line-height:1.1}
+.play-ic{width:30px;height:30px}
+.note{margin-top:14px;font-size:14px;color:#E8D8B8;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.scroll{position:absolute;left:50%;bottom:16px;z-index:2;width:26px;height:42px;margin-left:-13px;border:2px solid rgba(255,246,228,.6);border-radius:14px}
+.scroll::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#FFF6E4;animation:sc 1.6s infinite}
+@keyframes sc{0%{opacity:0;transform:none}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+.ff{position:absolute;z-index:1;width:6px;height:6px;border-radius:50%;background:#FFF6B0;box-shadow:0 0 10px 3px rgba(255,226,110,.7);opacity:0;animation:ff var(--t) ease-in-out var(--d) infinite;pointer-events:none}
+@keyframes ff{0%{opacity:0;transform:none}25%{opacity:1}50%{opacity:.35;transform:translate(var(--x),var(--y))}75%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x)*-.6),calc(var(--y)*1.3))}}
+
+/* ---------- sections ---------- */
+section.s{padding:96px 0 40px}
+.kick{margin:0 0 6px;text-align:center;color:#8FE05A;font-weight:600;letter-spacing:3px;text-transform:uppercase;font-size:14px}
+h2{margin:0 0 14px;text-align:center;font-size:clamp(34px,5vw,54px);line-height:1.05;color:#FFE14A;-webkit-text-stroke:6px #3A1A06;paint-order:stroke fill;text-shadow:0 5px 0 #3A1A06}
+.lead{max-width:640px;margin:0 auto 46px;text-align:center;color:#E9DCC4;font-size:18px}
+
+/* how it plays */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.step{text-align:center}
+.phone{position:relative;margin:0 auto 20px;width:min(270px,100%);aspect-ratio:390/844;border-radius:34px;padding:9px;background:linear-gradient(145deg,#3A3360,#1C1838);box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.08)}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:26px}
+.step:nth-child(2) .phone{transform:translateY(-22px)}
+.num{display:inline-grid;place-items:center;width:40px;height:40px;margin-bottom:8px;border-radius:50%;background:#FFE14A;color:#3A1A06;font:400 20px "Titan One",sans-serif;box-shadow:0 4px 0 #B88A10}
+.step h3{margin:0 0 6px;font-size:26px;color:#FFF6E4}
+.step p{margin:0 auto;max-width:300px;color:#D9CDB6}
+
+/* families */
+.fam{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.card{position:relative;border:0;padding:16px 10px 14px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1);color:inherit;font:inherit;text-align:center;cursor:pointer;transition:transform .2s,background .2s}
+.card:hover{transform:translateY(-6px);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05))}
+.card .pic{position:relative;height:130px;display:grid;place-items:end center;margin-bottom:8px}
+.card .pic::before{content:"";position:absolute;left:18%;right:18%;bottom:2px;height:14px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.45),transparent 70%)}
+.card img{position:absolute;bottom:4px;left:50%;height:124px;width:auto;max-width:none;transform:translateX(-50%);transition:opacity .3s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+.card img.ch{height:84px;opacity:0;transform:translate(-50%,20px) scale(.6)}
+.card.kid img.ad{opacity:0;transform:translate(-50%,10px) scale(.8)}
+.card.kid img.ch{opacity:1;transform:translateX(-50%)}
+.card:hover img.ad{animation:hop .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes hop{40%{transform:translate(-50%,-14px) scale(1.04,.96)}}
+.card b{display:block;font-size:19px;line-height:1.1;color:var(--c)}
+.card em{display:block;font-style:normal;font-size:13px;color:#E9DCC4;margin:2px 0 8px}
+.card .pk{display:block;padding:6px 8px;border-radius:12px;background:rgba(255,225,74,.12);color:#FFE9A0;font-size:12.5px;line-height:1.25}
+.card .say{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%) scale(.6);opacity:0;padding:5px 11px;border-radius:14px;background:#FFF8E8;color:#3A1A06;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 4px 0 #C9A46A;transition:.25s;pointer-events:none;z-index:3}
+.card:hover .say,.card.kid .say{opacity:1;transform:translate(-50%,-100%) scale(1)}
+.hint{text-align:center;color:#B9AC94;font-size:14px;margin-top:18px}
+
+/* oak */
+.oak{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:end}
+.oak figure{margin:0;text-align:center}
+.oak img{margin:0 auto 12px;width:100%;max-width:300px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.oak figure:nth-child(3) img{filter:drop-shadow(0 0 26px rgba(255,200,90,.5)) drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.oak figcaption b{display:block;font-size:22px}.oak figcaption span{color:#D9CDB6;font-size:15px}
+.arrow{display:none}
+
+/* districts */
+.dist{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.d{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);aspect-ratio:540/943;max-height:720px}
+.d img{width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.d:hover img{transform:scale(1.05)}
+.d .cap{position:absolute;left:0;right:0;bottom:0;padding:70px 24px 22px;background:linear-gradient(180deg,transparent,rgba(14,10,36,.92))}
+.d .cap b{font-size:28px;color:#FFE14A}.d .cap p{margin:4px 0 0;color:#EDE2CC;font-size:16px}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.f{padding:20px;border-radius:22px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08)}
+.f i{display:block;font-style:normal;font-size:30px;margin-bottom:6px}
+.f b{display:block;font-size:19px;margin-bottom:2px}.f span{color:#D9CDB6;font-size:15px}
+
+/* final CTA */
+.end{position:relative;margin-top:80px;padding:90px 22px 110px;text-align:center;overflow:hidden;background:#1B1838 url(a/dist2.webp) center 70%/cover}
+.end::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#120F33 0%,rgba(18,15,51,.55) 30%,rgba(18,15,51,.7) 100%)}
+.end>*{position:relative}
+.end .birds{display:flex;justify-content:center;gap:4px;margin:0 auto 18px}
+.end .birds img{height:70px;width:auto;animation:bob 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.15s)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+footer{padding:26px 22px 40px;text-align:center;color:#A99E8A;font-size:14px;background:#0D0B26}
+footer a{color:#E8D8B8}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+
+@media (max-width:980px){.fam{grid-template-columns:repeat(4,1fr)}.feat{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){
+ .hero{background-image:url(a/hero-m.webp);background-position:center top;align-items:flex-end}
+ .hero .in{padding-bottom:9vh}.logo span{font-size:58px}.sub{font-size:16px}
+ .steps{grid-template-columns:1fr;gap:56px}.step:nth-child(2) .phone{transform:none}
+ .fam{grid-template-columns:repeat(2,1fr);gap:12px}
+ .oak{grid-template-columns:1fr;gap:6px}.oak img{max-width:250px}
+ .dist{grid-template-columns:1fr}
+ .feat{grid-template-columns:1fr}
+ section.s{padding-top:72px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style></head>
-<body><main>
-<img src="/img/hoot-hollow.png" alt="Hoot Hollow icon">
-<h1>Hoot Hollow</h1>
-<p class="sub">BIRD SORT PUZZLE</p>
-<p>Under the moon, a wise old owl watches over the forest. Help the round little birds find their way home by sorting them into hollow oak trunks, one color per nest.</p>
-<ul>
-<li>Six forest regions to explore</li>
-<li>Carefully designed levels, every one checked to be solvable</li>
-<li>Calm, cozy and playable offline</li>
-<li>No accounts, no tracking</li>
-</ul>
-<span class="pill">Coming soon to Google Play</span>
-</main>
-<footer><a href="/hoot-hollow/privacy.html">Privacy policy</a> · <a href="/">White Streams</a> · <a href="mailto:whitestreamsai@gmail.com">Contact</a></footer>
+<body>
+
+<header class="hero" id="top">
+ <div class="in">
+  <h1 class="logo t"><span>Hoot</span><span>Hollow</span></h1>
+  <p class="tag">Sort the birds. Grow the village.</p>
+  <p class="sub">A cozy night-forest puzzle. Fill the nests, earn golden leaves, rebuild twelve bird family homes and bring the Great Oak back to life.</p>
+  <a class="cta" href="mailto:whitestreamsai@gmail.com?subject=Tell%20me%20when%20Hoot%20Hollow%20launches">
+   <svg class="play-ic" viewBox="0 0 24 24"><path d="M4 2.5v19c0 .5.6.8 1 .5l16-9.5c.4-.3.4-.8 0-1L5 2c-.4-.3-1 0-1 .5z" fill="#3A1A06"/></svg>
+   <span><small>Coming soon to</small><b>Google Play</b></span></a>
+  <p class="note">Tap to get a note the day it launches.</p>
+ </div>
+ <a class="scroll" href="#play" aria-label="Scroll down"></a>
+</header>
+
+<section class="s" id="play"><div class="wrap">
+ <p class="kick">How it plays</p>
+ <h2 class="t">Three tiny steps, endless cozy</h2>
+ <p class="lead">Short, calm levels you can play anywhere: on the bus, in a queue, before bed.</p>
+ <div class="steps">
+  <div class="step rv"><div class="phone"><img src="a/shot-level.webp" alt="A Hoot Hollow level with colourful birds in oak trunks" loading="lazy"></div><span class="num">1</span><h3>Sort</h3><p>Tap a trunk, lift a bird, land it with its own colour. Fill a nest and the whole family celebrates.</p></div>
+  <div class="step rv"><div class="phone"><img src="a/shot-village.webp" alt="The bird village with the builder bird at work" loading="lazy"></div><span class="num">2</span><h3>Build</h3><p>Every new level earns golden leaves. Spend them and the little builder bird gets hammering on a family home.</p></div>
+  <div class="step rv"><div class="phone"><img src="a/shot-hatch.webp" alt="A new chick hatching in a nest" loading="lazy"></div><span class="num">3</span><h3>Hatch</h3><p>Finish a home, crack the egg, and a brand-new chick joins the village, along with a family bonus for your puzzles.</p></div>
+ </div>
+</div></section>
+
+<section class="s" id="families"><div class="wrap">
+ <p class="kick">Meet the families</p>
+ <h2 class="t">Twelve families, twelve characters</h2>
+ <p class="lead">Every colour is a family with its own style and its own way of helping you out. Tap a bird to meet its chick.</p>
+ <div class="fam" id="fam"></div>
+ <p class="hint">Each finished family home also gives you a bonus in the puzzles.</p>
+</div></section>
+
+<section class="s" id="oak"><div class="wrap">
+ <p class="kick">The Great Oak</p>
+ <h2 class="t">Watch the old oak wake up</h2>
+ <p class="lead">Every golden leaf you earn flows back into the Great Oak. Little by little, the withered tree turns green, then gold, with lanterns glowing in its branches.</p>
+ <div class="oak">
+  <figure class="rv"><img src="a/oak1.webp" alt="The Great Oak, withered" loading="lazy"><figcaption><b>Withered</b><span>where your journey begins</span></figcaption></figure>
+  <figure class="rv"><img src="a/oak2.webp" alt="The Great Oak, half green" loading="lazy"><figcaption><b>Waking</b><span>fresh leaves on old branches</span></figcaption></figure>
+  <figure class="rv"><img src="a/oak3.webp" alt="The Great Oak, golden with lanterns" loading="lazy"><figcaption><b>Golden</b><span>the heart of a living village</span></figcaption></figure>
+ </div>
+</div></section>
+
+<section class="s" id="village"><div class="wrap">
+ <p class="kick">Two homes in the forest</p>
+ <h2 class="t">From one oak to a whole village</h2>
+ <p class="lead">Start around the Great Oak, then cross the bridge to Moon Lake. Every home you finish fills the forest with life: chimney smoke, fireflies, and birds that chat when you tap them.</p>
+ <div class="dist">
+  <div class="d rv"><img src="a/dist1.webp" alt="Great Oak Square with six finished bird homes" loading="lazy"><div class="cap"><b class="t">Great Oak Square</b><p>Six homes around the old oak, two of them up in its branches.</p></div></div>
+  <div class="d rv"><img src="a/dist2.webp" alt="Moon Lake district with homes by the water" loading="lazy"><div class="cap"><b class="t">Moon Lake</b><p>Six more families by the water. Opens once the Square is complete.</p></div></div>
+ </div>
+</div></section>
+
+<section class="s" id="features"><div class="wrap">
+ <p class="kick">Made with care</p>
+ <h2 class="t">Cozy by design</h2>
+ <div class="feat" style="margin-top:36px">
+  <div class="f rv"><i>✅</i><b>Always solvable</b><span>Every level is checked to have a solution. No dead-end tricks.</span></div>
+  <div class="f rv"><i>📴</i><b>Plays offline</b><span>No signal on the metro? The forest is still there.</span></div>
+  <div class="f rv"><i>🔒</i><b>No accounts, no tracking</b><span>Just you and the birds. Your progress stays on your phone.</span></div>
+  <div class="f rv"><i>🌍</i><b>9 languages</b><span>English, Türkçe, Español, Português, Deutsch, Français, Indonesia, 日本語, 한국어.</span></div>
+  <div class="f rv"><i>🎩</i><b>Easy to tell apart</b><span>Each family has its own costume, not just its own colour.</span></div>
+  <div class="f rv"><i>🌙</i><b>Calm, gentle pace</b><span>No timers in the puzzles, no pressure. Play a minute or an hour.</span></div>
+ </div>
+</div></section>
+
+<section class="end">
+ <div class="birds" id="endb"></div>
+ <h2 class="t">The forest is waiting</h2>
+ <p class="lead" style="margin-bottom:28px">Hoot Hollow is coming soon to Google Play.</p>
+ <a class="cta" href="mailto:whitestreamsai@gmail.com?subject=Tell%20me%20when%20Hoot%20Hollow%20launches">
+  <svg class="play-ic" viewBox="0 0 24 24"><path d="M4 2.5v19c0 .5.6.8 1 .5l16-9.5c.4-.3.4-.8 0-1L5 2c-.4-.3-1 0-1 .5z" fill="#3A1A06"/></svg>
+  <span><small>Tell me when it</small><b>launches</b></span></a>
+</section>
+
+<footer><a href="privacy.html">Privacy policy</a> · <a href="/">White Streams</a> · <a href="mailto:whitestreamsai@gmail.com">Contact</a><br>© 2026 White Streams</footer>
+
+<script>
+const F=[
+ ["Ruby","The Pirate","Arrr! 🏴‍☠️","+1 free Undo every day","#FF6B6B"],
+ ["Sunny","The Sunshine","Yay! ☀️","+2 feathers on every win","#FFD84A"],
+ ["Sky","The Rapper","Yo! 🎤","+1 extra Trunk every day","#6FB8FF"],
+ ["Clover","The Gentleman","Splendid! 🎩","+1 Woodpecker every day","#7EDC7A"],
+ ["Plum","The Dreamer","La-la 💜","Lives refill 20% faster","#C49BFF"],
+ ["Peach","The Florist","Hi! 🌼","+1 Pinecone every day","#FFB07A"],
+ ["Rose","The Ballerina","Plié! 🩰","+3 feathers on 3-star wins","#FF9CCB"],
+ ["Lagoon","The Sailor","Ahoy! ⚓","+1 Sunbeam every day","#4FD8D8"],
+ ["Cotton","The Chef","Yum! 🍰","First lost life each day is free","#F4F4F4"],
+ ["Cherry","The Rock Star","Rock on! 🤘","+1 golden leaf on boss levels","#E0507A"],
+ ["Hazel","The Explorer","Onward! 🧭","Bigger daily house gifts","#D9A46A"],
+ ["Pistachio","The Athlete","Go go! 💪","Extra feathers for combos","#C6EE5A"]];
+const fam=document.getElementById("fam");
+F.forEach(([n,r,s,p,c],i)=>{const b=document.createElement("button");b.type="button";b.className="card rv";b.style.setProperty("--c",c);
+ b.innerHTML=`<span class="say">${s}</span><div class="pic"><img class="ad" src="a/a${i}.webp" alt="${n}, ${r}" loading="lazy"><img class="ch" src="a/c${i}.webp" alt="${n} chick" loading="lazy"></div><b class="t">${n}</b><em>${r}</em><span class="pk">✨ ${p}</span>`;
+ b.onclick=()=>{const on=!b.classList.contains("kid");fam.querySelectorAll(".card.kid").forEach(x=>x.classList.remove("kid"));if(on)b.classList.add("kid");};fam.appendChild(b);});
+document.getElementById("endb").innerHTML=[0,2,3,6,8,9,11].map((k,i)=>`<img src="a/c${k}.webp" alt="" style="--i:${i}" loading="lazy">`).join("");
+/* fireflies */
+const H=document.querySelector(".hero");for(let k=0;k<22;k++){const f=document.createElement("i");f.className="ff";f.style.cssText=`left:${Math.random()*100}%;top:${30+Math.random()*65}%;--d:${(Math.random()*6).toFixed(2)}s;--t:${(5+Math.random()*5).toFixed(2)}s;--x:${(Math.random()*60-30)|0}px;--y:${(-30-Math.random()*50)|0}px`;H.appendChild(f);}
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%6*.07)+"s";io.observe(el);});
+</script>
 </body></html>
