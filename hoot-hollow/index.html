@@ -111,7 +111,7 @@ h2{margin:0 0 14px;text-align:center;font-size:clamp(34px,5vw,54px);line-height:
 .end::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#120F33 0%,rgba(18,15,51,.55) 30%,rgba(18,15,51,.7) 100%)}
 .end>*{position:relative}
 .end .birds{display:flex;justify-content:center;gap:4px;margin:0 auto 18px}
-.end .birds img{height:70px;width:auto;animation:bob 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.15s)}
+.end .birds{flex-wrap:nowrap;max-width:100%;padding:0 6px;gap:2px}.end .birds img{height:min(70px,11.5vw);flex:0 0 auto;width:auto;animation:bob 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.15s)}
 @keyframes bob{50%{transform:translateY(-8px)}}
 footer{padding:26px 22px 40px;text-align:center;color:#A99E8A;font-size:14px;background:#0D0B26}
 footer a{color:#E8D8B8}
