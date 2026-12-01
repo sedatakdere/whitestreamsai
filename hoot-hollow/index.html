@@ -77,6 +77,13 @@ h2{margin:0 0 14px;text-align:center;font-size:clamp(34px,5vw,54px);line-height:
 .card:hover .say,.card.kid .say{opacity:1;transform:translate(-50%,-100%) scale(1)}
 .hint{text-align:center;color:#B9AC94;font-size:14px;margin-top:18px}
 
+/* puzzle birds */
+.nb{display:grid;grid-template-columns:repeat(6,1fr);gap:22px 10px;padding:30px 18px;border-radius:30px;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.08),rgba(255,255,255,.02) 70%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08)}
+.nb div{text-align:center}
+.nb img{width:118px;height:118px;margin:0 auto 4px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.nb div:hover img{transform:translateY(-10px) scale(1.06,.95) rotate(-3deg)}
+.nb b{display:block;font-size:21px;line-height:1.1;color:var(--c)}
+.nb span{color:#E8D8B8;font-size:14px}
 /* oak */
 .oak{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:end}
 .oak figure{margin:0;text-align:center}
@@ -113,12 +120,12 @@ footer a{color:#E8D8B8}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .rv.on{opacity:1;transform:none}
 
-@media (max-width:980px){.fam{grid-template-columns:repeat(4,1fr)}.feat{grid-template-columns:1fr 1fr}}
+@media (max-width:980px){.fam{grid-template-columns:repeat(4,1fr)}.nb{grid-template-columns:repeat(4,1fr)}.feat{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){
  .hero{background-image:url(a/hero-m.webp);background-position:center top;align-items:flex-end}
  .hero .in{padding-bottom:9vh}.logo span{font-size:58px}.sub{font-size:16px}
  .steps{grid-template-columns:1fr;gap:56px}.step:nth-child(2) .phone{transform:none}
- .fam{grid-template-columns:repeat(2,1fr);gap:12px}
+ .fam{grid-template-columns:repeat(2,1fr);gap:12px}.nb{grid-template-columns:repeat(3,1fr);padding:22px 8px}.nb img{width:96px;height:96px}.nb b{font-size:18px}
  .oak{grid-template-columns:1fr;gap:6px}.oak img{max-width:250px}
  .dist{grid-template-columns:1fr}
  .feat{grid-template-columns:1fr}
@@ -158,6 +165,13 @@ footer a{color:#E8D8B8}
  <p class="lead">Every colour is a family with its own style and its own way of helping you out. Tap a bird to meet its chick.</p>
  <div class="fam" id="fam"></div>
  <p class="hint">Each finished family home also gives you a bonus in the puzzles.</p>
+</div></section>
+
+<section class="s" id="nests"><div class="wrap">
+ <p class="kick">In the puzzles</p>
+ <h2 class="t">Same friends, nest-sized</h2>
+ <p class="lead">Inside the oak trunks every family wears its signature look, so you can tell them apart by colour and by costume. They blink, cheer and dance when their nest is full.</p>
+ <div class="nb" id="nb"></div>
 </div></section>
 
 <section class="s" id="oak"><div class="wrap">
@@ -223,7 +237,8 @@ const fam=document.getElementById("fam");
 F.forEach(([n,r,s,p,c],i)=>{const b=document.createElement("button");b.type="button";b.className="card rv";b.style.setProperty("--c",c);
  b.innerHTML=`<span class="say">${s}</span><div class="pic"><img class="ad" src="a/a${i}.webp" alt="${n}, ${r}" loading="lazy"><img class="ch" src="a/c${i}.webp" alt="${n} chick" loading="lazy"></div><b class="t">${n}</b><em>${r}</em><span class="pk">✨ ${p}</span>`;
  b.onclick=()=>{const on=!b.classList.contains("kid");fam.querySelectorAll(".card.kid").forEach(x=>x.classList.remove("kid"));if(on)b.classList.add("kid");};fam.appendChild(b);});
-document.getElementById("endb").innerHTML=[0,2,3,6,8,9,11].map((k,i)=>`<img src="a/c${k}.webp" alt="" style="--i:${i}" loading="lazy">`).join("");
+document.getElementById("nb").innerHTML=F.map(([n,r,,,c],i)=>`<div class="rv" style="--c:${c}"><img src="a/b${i}.webp" alt="${n} in the puzzle" loading="lazy" width="118" height="118"><b class="t">${n}</b><span>${r}</span></div>`).join("");
+document.getElementById("endb").innerHTML=[0,2,3,6,7,9,11].map((k,i)=>`<img src="a/b${k}.webp" alt="" style="--i:${i}" loading="lazy">`).join("");
 /* fireflies */
 const H=document.querySelector(".hero");for(let k=0;k<22;k++){const f=document.createElement("i");f.className="ff";f.style.cssText=`left:${Math.random()*100}%;top:${30+Math.random()*65}%;--d:${(Math.random()*6).toFixed(2)}s;--t:${(5+Math.random()*5).toFixed(2)}s;--x:${(Math.random()*60-30)|0}px;--y:${(-30-Math.random()*50)|0}px`;H.appendChild(f);}
 /* reveal on scroll */
