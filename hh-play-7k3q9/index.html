@@ -934,7 +934,7 @@ h4 .newtag{position:relative;top:-2px;right:auto;margin-left:6px}
 .vmsz{position:relative;height:100%}
 .vmap{position:absolute;left:0;top:0;width:2098px;height:749px;transform-origin:0 0;background:url(img/v/map.webp) 0 0/2098px 749px no-repeat}
 .vmap .vh{position:absolute;padding:0;border:0;background:none}
-.vmap .vh.lock{opacity:1;filter:none;width:120px!important;height:60px;top:auto!important}
+.vmap .vh.lock{opacity:1;filter:none}
 .vmap .vh.lock .vlock{display:none}
 .himg .hpl{position:absolute;left:-14%;right:-14%;bottom:-16%;z-index:0;pointer-events:none}.himg .hpl img{width:100%;height:auto;display:block}
 .himg .hf{z-index:1}.himg .hsc{z-index:2}
@@ -962,6 +962,10 @@ h4 .newtag{position:relative;top:-2px;right:auto;margin-left:6px}
 .dmenu{position:fixed;z-index:9700;display:flex;gap:6px;padding:6px;border-radius:14px;background:#FFF8E8;box-shadow:0 4px 0 #C9A46A,0 10px 24px rgba(0,0,0,.45)}.dmenu button{border:0;border-radius:10px;padding:8px 10px;background:#F3E3C2;color:#3A1A06;font:700 13px Fredoka,sans-serif}
 .vgdec img{width:22px;height:22px;object-fit:contain}
 .vilov .vtst{bottom:calc(142px + env(safe-area-inset-bottom))}
+
+.vmap .vbub.low{top:62%}
+.vdecb{top:auto!important;bottom:calc(140px + env(safe-area-inset-bottom))}
+.vilov .vtst{bottom:calc(196px + env(safe-area-inset-bottom))}
 
 </style>
 </head>
@@ -1060,7 +1064,7 @@ function vFam(i){return t("fam"+i);}
 function village(focus){vState();G.seenN=G.seenN||{};G.seenN.vil=1;let gift=0;if(!G.vilGift){G.vilGift=1;addLeaves(3);gift=1;}if(!G.decGift){G.decGift=1;decGive(0);decGive(3);}document.querySelectorAll(".vilov").forEach(e=>e.remove());const O=document.createElement("div");O.className="vilov";document.body.appendChild(O);vRender(O,focus);sfx("tap");if(gift)setTimeout(()=>{vToast(O,t("vGift"));FXC.confetti(60);sfx("win");},500);return O;}
 function vSlot(i){return VSLOT[i];}
 function vHouseHTML(i,focus,act){const V=vState(),hs=V.h[i],[x,y,w,tree]=vSlot(i),far=0,c=VFAM[i],done=vDone(hs),lock=act>=0&&i>act;let h="";
- h+=`<button type="button" class="vh${lock?" lock":""}${i===act?" act":""}${focus===i?" pop":""}${far?" far":""}" data-h="${i}" style="left:${x-w/2}px;top:${y-w*1.21}px;width:${w}px">${lock?"":houseIMG(c,hs,tree?"tree":"")}${(()=>{const B=G.vb&&G.vb.i===i;if(!B)return i===act&&!done?`<span class="vbub${vCanBuild()?" ok":""}">🔨 ${GLEAF}${vCost(i,VPARTS.findIndex(p=>hs[p]<0))}</span>`:"";const lv=VREV[vStep(hs)+1]||100;if(vbReady())return `<span class="vbsc">${scaffSVG(lv)}</span><span class="vbat idle" style="bottom:${Math.max(8,lv-14)}%">${builderHTML()}</span><span class="vbub ok vrdy">✅ ${t("vReadyB")}</span>`;return `<span class="vbsc">${scaffSVG(lv)}</span><span class="vbat" style="bottom:${Math.max(8,lv-14)}%">${builderHTML()}</span><span class="vbub vtim">⏱ <b class="vbt2">${mmss2(vbLeft())}</b></span>`;})()}${lock?`<span class="vlock">🔒</span>`:""}</button>`;
+ h+=`<button type="button" class="vh${lock?" lock":""}${i===act?" act":""}${focus===i?" pop":""}${far?" far":""}" data-h="${i}" style="left:${x-w/2}px;top:${lock?y-w*.42:y-w*1.21}px;width:${w}px${lock?`;height:${w*.5}px`:""}">${lock?"":houseIMG(c,hs,tree?"tree":"")}${(()=>{const B=G.vb&&G.vb.i===i;if(!B)return i===act&&!done?`<span class="vbub${vCanBuild()?" ok":""}${vStep(hs)===0?" low":""}">🔨 ${GLEAF}${vCost(i,VPARTS.findIndex(p=>hs[p]<0))}</span>`:"";const lv=VREV[vStep(hs)+1]||100;if(vbReady())return `<span class="vbsc">${scaffSVG(lv)}</span><span class="vbat idle" style="bottom:${Math.max(8,lv-14)}%">${builderHTML()}</span><span class="vbub ok vrdy">✅ ${t("vReadyB")}</span>`;return `<span class="vbsc">${scaffSVG(lv)}</span><span class="vbat" style="bottom:${Math.max(8,lv-14)}%">${builderHTML()}</span><span class="vbub vtim">⏱ <b class="vbt2">${mmss2(vbLeft())}</b></span>`;})()}${lock?`<span class="vlock">🔒</span>`:""}</button>`;
  if(done){h+=vSmoke(x,y,w,i);if(vGiftReady(i))h+=`<button type="button" class="vgift" data-g="${i}" style="left:${x-w*.14}px;top:${y-w*.5}px;width:${Math.max(26,w*.3)}px">🎁</button>`;const tr=vSlot(i)[3],aw=w*(tr?.42:.4),ax=x<VOX?x+w*.34:x-w*.34-aw;h+=`<span class="vad${far?" far":""}" data-c="${c}" style="left:${ax}px;top:${y-aw*1.45}px;width:${aw}px;--d:${(i*.53)%2}s"><img src="${VIMG}a${c}.webp" alt="" draggable="false"></span>`;if(G.chicks[c]){const cw=aw*.62;h+=`<span class="vchk" data-c="${c}" style="left:${x<VOX?ax+aw*.78:ax-cw*.78}px;top:${y-cw*1.25}px;width:${cw}px;--d:${(i*.37)%1.6}s">${chickIMG(c)}</span>`;}}
  return h;}
 function vRender(O,focus){const V=vState(),st=oakStage(),act=vActive();const sc=Math.max(innerHeight/VMH,innerWidth/VMW);O.style.setProperty("--ms",sc);
