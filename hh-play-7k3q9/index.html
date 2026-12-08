@@ -997,6 +997,13 @@ h4 .newtag{position:relative;top:-2px;right:auto;margin-left:6px}
 .vdec.pop img{animation:vreveal .9s cubic-bezier(.2,1.6,.4,1)}
 .picking .vh,.picking .vdec,.picking .vad,.picking .vchk,.picking .vgift{pointer-events:none}
 .dplace{width:min(330px,calc(100vw - 24px))}.dplace span{flex:1}
+/* fence */
+.vfen,.fence,.dslotf{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.fseg{position:absolute;left:0;top:0;max-width:none;height:auto;transform-origin:0 0;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.vfen.bld .fseg{opacity:.35;filter:grayscale(.6)}
+.fence.ghost .fseg{opacity:.45;filter:brightness(1.6) saturate(.3) drop-shadow(0 0 5px rgba(255,240,150,.9))}
+.dslotf{animation:dsl 1.3s ease-in-out infinite}
+.vfbtn{background:none}.vfbtn .dbat{bottom:10%}
 
 </style>
 </head>
@@ -1449,26 +1456,47 @@ function decTray(O){G.seenN=G.seenN||{};G.seenN.dec=1;save();O.querySelectorAll(
  P.querySelectorAll(".dti").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,pr=DECOR[i][2];
   if(!(I[i]>0)){if((G.fe||0)<pr){sfx("bad");b.classList.remove("nope");void b.offsetWidth;b.classList.add("nope");vToast(O,t("decNeed",{n:pr-(G.fe||0)}));return;}G.fe-=pr;decGive(i);sfx("win");const r=b.getBoundingClientRect();FXC.burst(r.left+r.width/2,r.top+r.height/2,["#FFD23F","#fff","#9EE06A"],20,{sp:5,up:3});}
   P.remove();decPick(O,i);});}
-/* decor slots: four spots on every finished home's plot; the builder bird puts the item up */
-const DSL=[[-.31,.2,1],[.31,.2,-1],[-.43,-.02,1],[.43,-.02,-1]];
-const decDur=k=>Math.max(2,Math.round(DECOR[k][2]/10))*60e3;
-function decSlotXY(h,sl){const v=VSLOT[h],pw=v[4],py=v[5],d=DSL[sl];return [v[0]+d[0]*pw,py+d[1]*pw,pw/230,d[2]];}
+/* decor slots, measured on plot.webp (1471 px wide): every item type has its own kind of spot */
+const PCN={L:[-.62,-.015],T:[.05,-.18],R:[.62,.02],F:[.02,.18]};
+const DTYPE=k=>k===0?"fence":[3,8,9].includes(k)?"door":k===4?"corner":"yard";
+const DSLOTS={fence:[["f",.02,.18,1]],door:[["d0",-.15,.21,1],["d1",.2,.21,-1]],corner:[["c0",-.67,.03,1],["c1",.67,.06,-1]],yard:[["y0",-.4,.015,1],["y1",.4,.03,-1],["y2",-.46,.15,1],["y3",.47,.16,-1]]};
+const plotPt=(h,u,v)=>{const s=VSLOT[h],pw=s[4],py=s[5];return [s[0]+u*pw,py+v*pw];};
+function decSlot(h,sid){for(const t in DSLOTS)for(const q of DSLOTS[t])if(q[0]===sid)return q;return null;}
+function decSlotXY(h,sid){const q=decSlot(h,sid),[x,y]=plotPt(h,q[1],q[2]);return [x,y,VSLOT[h][4]/230*.72,q[3]];}
 const decAt=(h,sl)=>decList().find(d=>d.h===h&&d.s===sl);
 const decReady=()=>decList().some(d=>d.end&&Date.now()>=d.end);
-function decMigrate(){const L=decList();if(L.some(d=>d.h==null)){G.dec=L.filter(d=>d.h!=null);L.filter(d=>d.h==null).forEach(d=>decGive(d.k));save();}}
-function vDecHTML(){decMigrate();let h="";decList().forEach((d,j)=>{const v=VSLOT[d.h];if(!v||!v[4])return;const [x,y,sc,f]=decSlotXY(d.h,d.s),w=DECOR[d.k][1]*sc,bld=d.end&&Date.now()<d.end,rdy=d.end&&!bld;
-  h+=`<button type="button" class="vdec${bld?" bld":""}${rdy?" rdy":""}" data-j="${j}" style="left:${x-w/2}px;top:${y-w*.8}px;width:${w}px;z-index:${Math.round(y/10)}"><img src="${VIMG}d${d.k}.webp" alt="" draggable="false" style="transform:scaleX(${f})">${bld?`<span class="vbat dbat">${builderHTML()}</span><span class="vbub vtim dtim">⏱ <b class="dtm" data-e="${d.end}">${mmss2(d.end-Date.now())}</b></span>`:rdy?`<span class="vbub ok vrdy">✅</span>`:""}</button>`;});
+function decMigrate(){const L=decList(),bad=L.filter(d=>d.h==null||typeof d.s!=="string"||!decSlot(d.h,d.s));if(bad.length){G.dec=L.filter(d=>!bad.includes(d));bad.forEach(d=>decGive(d.k));save();}}
+/* fence that wraps the yard: tiled diagonal pieces sheared onto the plot edges, posts on corners, gate at the front */
+const FA={fL:[707,[100,295],[595,445]],fR:[694,[100,445],[585,290]]};
+function fenceSeg(img,P1,P2,H,z){const [W0,A,B]=FA[img],dx=B[0]-A[0],n=Math.max(1,Math.round(Math.abs(P2[0]-P1[0])/(dx*H/450))),out=[];
+ for(let i=0;i<n;i++){const p=[P1[0]+(P2[0]-P1[0])*i/n,P1[1]+(P2[1]-P1[1])*i/n],q=[P1[0]+(P2[0]-P1[0])*(i+1)/n,P1[1]+(P2[1]-P1[1])*(i+1)/n];
+  const sx=(q[0]-p[0])/dx,sy=Math.abs(sx),ky=((q[1]-p[1])-sy*(B[1]-A[1]))/dx,e=p[0]-sx*A[0],f=p[1]-ky*A[0]-sy*A[1];
+  out.push(`<img class="fseg" src="${VIMG}${img}.webp" alt="" style="width:${W0}px;transform:matrix(${sx.toFixed(4)},${ky.toFixed(4)},0,${sy.toFixed(4)},${e.toFixed(1)},${f.toFixed(1)})${z?`;z-index:${z}`:""}">`);}
+ return out.join("");}
+function fenceHTML(h,ghost){const pw=VSLOT[h][4],P=k=>plotPt(h,...PCN[k]),L=P("L"),T=P("T"),R=P("R"),F=P("F"),H=pw*.13,zf=Math.round(F[1]/10)+20;
+ const F1=[F[0]+(L[0]-F[0])*.17,F[1]+(L[1]-F[1])*.17],F2=[F[0]+(R[0]-F[0])*.17,F[1]+(R[1]-F[1])*.17];
+ const post=(p,z)=>{const s=H*1.25/379;return `<img class="fseg" src="${VIMG}fP.webp" alt="" style="width:324px;transform:matrix(${s},0,0,${s},${(p[0]-112*s).toFixed(1)},${(p[1]-355*s).toFixed(1)})${z?`;z-index:${z}`:""}">`;};
+ const gs=H*1.45/458,gate=`<img class="fseg" src="${VIMG}fG.webp" alt="" style="width:543px;transform:matrix(${gs},0,0,${gs},${(F[0]-270*gs).toFixed(1)},${(F[1]-440*gs).toFixed(1)});z-index:${zf+1}">`;
+ return `<span class="fence${ghost?" ghost":""}">${fenceSeg("fR",L,T,H,0)}${fenceSeg("fL",T,R,H,0)}${post(T,0)}${fenceSeg("fL",L,F1,H,zf)}${fenceSeg("fR",F2,R,H,zf)}${post(L,zf)}${post(R,zf)}${gate}</span>`;}
+function vDecHTML(){decMigrate();let h="";decList().forEach((d,j)=>{const v=VSLOT[d.h];if(!v||!v[4])return;const bld=d.end&&Date.now()<d.end,rdy=d.end&&!bld;
+  const over=bld?`<span class="vbat dbat">${builderHTML()}</span><span class="vbub vtim dtim">⏱ <b class="dtm" data-e="${d.end}">${mmss2(d.end-Date.now())}</b></span>`:rdy?`<span class="vbub ok vrdy">✅</span>`:"";
+  if(d.k===0){const F=plotPt(d.h,...PCN.F);h+=`<span class="vfen${bld?" bld":""}">${fenceHTML(d.h)}</span><button type="button" class="vdec vfbtn${bld?" bld":""}${rdy?" rdy":""}" data-j="${j}" style="left:${F[0]-30}px;top:${F[1]-70}px;width:60px;height:70px;z-index:${Math.round(F[1]/10)+30}">${over}</button>`;return;}
+  const [x,y,sc,f]=decSlotXY(d.h,d.s),w=DECOR[d.k][1]*sc;
+  h+=`<button type="button" class="vdec${bld?" bld":""}${rdy?" rdy":""}" data-j="${j}" style="left:${x-w/2}px;top:${y-w*.8}px;width:${w}px;z-index:${Math.round(y/10)+25}"><img src="${VIMG}d${d.k}.webp" alt="" draggable="false" style="transform:scaleX(${f})">${over}</button>`;});
  return h;}
+const decDur=k=>Math.max(2,Math.round(DECOR[k][2]/10))*60e3;
 const bBusy=()=>!!G.vb||decList().some(d=>d.end);
 function decPick(O,k){if(bBusy()){sfx("bad");vToast(O,t("bBusy"));return;}O._pick=k;O.classList.add("picking");const done=Object.keys(vState().h).map(Number).filter(i=>vDone(vState().h[i])&&VSLOT[i][4]);
  if(!done.length){O._pick=null;O.classList.remove("picking");vToast(O,t("decNoHome"));return;}
- const M=O.querySelector(".vmap");M.querySelectorAll(".dslot").forEach(e=>e.remove());let h="";
- done.forEach(i=>DSL.forEach((_,sl)=>{if(decAt(i,sl))return;const [x,y,sc]=decSlotXY(i,sl),w=DECOR[k][1]*sc;h+=`<button type="button" class="dslot" data-h="${i}" data-s="${sl}" style="left:${x-w/2}px;top:${y-w*.8}px;width:${w}px;z-index:90"><img src="${VIMG}d${k}.webp" alt="" style="transform:scaleX(${DSL[sl][2]})"><i>+</i></button>`;}));
+ const M=O.querySelector(".vmap");M.querySelectorAll(".dslot,.dslotf").forEach(e=>e.remove());let h="";
+ const ty=DTYPE(k);done.forEach(i=>DSLOTS[ty].forEach(q=>{if(decAt(i,q[0]))return;
+  if(ty==="fence"){const F=plotPt(i,...PCN.F);h+=`<span class="dslotf">${fenceHTML(i,1)}</span><button type="button" class="dslot dsf" data-h="${i}" data-s="f" style="left:${F[0]-26}px;top:${F[1]-60}px;width:52px;z-index:90"><i>+</i></button>`;return;}
+  const [x,y,sc]=decSlotXY(i,q[0]),w=DECOR[k][1]*sc;h+=`<button type="button" class="dslot" data-h="${i}" data-s="${q[0]}" style="left:${x-w/2}px;top:${y-w*.8}px;width:${w}px;z-index:90"><img src="${VIMG}d${k}.webp" alt="" style="transform:scaleX(${q[3]})"><i>+</i></button>`;}));
  M.insertAdjacentHTML("beforeend",h);O.querySelectorAll(".dplace").forEach(e=>e.remove());const bar=document.createElement("div");bar.className="dplace";bar.innerHTML=`<img src="${VIMG}d${k}.webp" alt=""><span>${t("decPick")}</span><button type="button">✕</button>`;O.appendChild(bar);
  bar.querySelector("button").onclick=()=>{sfx("tap");decUnpick(O);};
- M.querySelectorAll(".dslot").forEach(b=>b.onclick=e=>{e.stopPropagation();const I=decInv();if(!(I[k]>0)){decUnpick(O);return;}I[k]--;decList().push({k,h:+b.dataset.h,s:+b.dataset.s,end:Date.now()+decDur(k)});save();sfx("win");vib([12,30,12]);decUnpick(O);vRender(O);vToast(O,t("decBuild"));});
+ M.querySelectorAll(".dslot").forEach(b=>b.onclick=e=>{e.stopPropagation();const I=decInv();if(!(I[k]>0)){decUnpick(O);return;}I[k]--;decList().push({k,h:+b.dataset.h,s:b.dataset.s,end:Date.now()+decDur(k)});save();sfx("win");vib([12,30,12]);decUnpick(O);vRender(O);vToast(O,t("decBuild"));});
  const first=M.querySelector(".dslot");if(first&&O._cam){const W=O.querySelector(".vmapw"),c=O._cam,x=parseFloat(first.style.left);c.tx=W.clientWidth/2-x*c.s;O._camApply&&O._camApply();}}
-function decUnpick(O){O._pick=null;O.classList.remove("picking");O.querySelectorAll(".dslot,.dplace").forEach(e=>e.remove());}
+function decUnpick(O){O._pick=null;O.classList.remove("picking");O.querySelectorAll(".dslot,.dslotf,.dplace").forEach(e=>e.remove());}
 function decBind(O,el){el.onclick=e=>{e.stopPropagation();const j=+el.dataset.j,d=decList()[j];if(!d)return;
   if(d.end&&Date.now()>=d.end){delete d.end;G.fe=(G.fe||0)+3;save();sfx("done");vib([10,25,10]);const r=el.getBoundingClientRect();FXC.burst(r.left+r.width/2,r.top+r.height/2,["#FFD23F","#fff","#9EE06A"],26,{sp:6,up:4});vRender(O);const n=O.querySelector(`.vdec[data-j="${j}"]`);if(n)n.classList.add("pop");vToast(O,t("decDone"));return;}
   if(d.end){vToast(O,t("vBuilding"));return;}decTap(O,el);};}
