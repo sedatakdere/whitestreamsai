@@ -756,6 +756,7 @@ button:disabled{cursor:default}
 .vbub.vtim.vbnext::after{border-top-color:#3A2A5A}
 .vbwork>div{padding-left:14px}
 .dwork .vpv img{width:100%;height:100%;object-fit:contain}
+.vgift{z-index:400!important}
 
 /* ===== Kuş Köyü ===== */
 .vstar{animation:vtw 2.4s ease-in-out infinite alternate;animation-delay:var(--d)}
@@ -1378,7 +1379,7 @@ function village(focus){vState();G.seenN=G.seenN||{};G.seenN.vil=1;let gift=0;if
 function vSlot(i){return VSLOT[i];}
 function vHouseHTML(i,focus,act){const V=vState(),hs=V.h[i],[x,y,w,tree,pw,py]=vSlot(i),far=0,c=VFAM[i],done=vDone(hs),lock=act>=0&&i>act;let h=!tree&&!lock&&!done?`<img class="vplot" src="${VIMG}plot.webp" alt="" style="left:${x-pw/2}px;top:${py-pw*.27}px;width:${pw}px">`:"";
  h+=`<button type="button" class="vh${lock?" lock":""}${i===act?" act":""}${focus===i?" pop":""}${far?" far":""}" data-h="${i}" style="left:${x-w/2}px;top:${lock?py-pw*.22:y-w*1.21}px;width:${lock?pw*.8:w}px;${lock?`left:${x-pw*.4}px;height:${pw*.44}px`:""}">${lock?"":houseIMG(c,hs,tree?"tree":"nopl")}${(()=>{const B=G.vb&&G.vb.i===i;if(!B)return i===act&&!done?`<span class="vbub vbnext${vCanBuild()?" ok":""}${vStep(hs)===0?" low":""}" style="top:auto;bottom:${Math.max(20,VREV[vStep(hs)]+12)}%">🔨 <em class="vbst">${t("vStepN",{n:vStep(hs)+1})}</em> ${GLEAF}${vCost(i,VPARTS.findIndex(p=>hs[p]<0))}</span>`:"";const lv=VREV[vStep(hs)+1]||100;if(vbReady())return `<span class="vbsc">${scaffSVG(lv)}</span><span class="vbat idle" style="bottom:${Math.max(8,lv-14)}%">${builderHTML()}</span><span class="vbub ok vrdy vbnext" style="top:auto;bottom:${Math.min(96,lv+20)}%">✅ ${t("vReadyB")}</span>`;return `<span class="vbsc">${scaffSVG(lv)}</span><span class="vbat" style="bottom:${Math.max(8,lv-14)}%">${builderHTML()}</span><span class="vbub vtim vbnext" style="top:auto;bottom:${Math.min(98,lv+27)}%">⏱ <b class="vbt2">${mmss2(vbLeft())}</b></span>`;})()}${lock?`<span class="vlock">🔒</span>`:""}</button>`;
- if(done){h+=vSmoke(x,y,w,i);if(vGiftReady(i))h+=`<button type="button" class="vgift" data-g="${i}" style="left:${x-w*.14}px;top:${y-w*.5}px;width:${Math.max(26,w*.3)}px">🎁</button>`;const tr=vSlot(i)[3],aw=w*(tr?.42:.4),ax=x<VOX?x+w*.34:x-w*.34-aw;h+=`<span class="vad${far?" far":""}" data-c="${c}" style="left:${ax}px;top:${y-aw*1.45}px;width:${aw}px;--d:${(i*.53)%2}s"><img src="${VIMG}a${c}.webp" alt="" draggable="false"></span>`;if(G.chicks[c]){const cw=aw*.62;h+=`<span class="vchk" data-c="${c}" style="left:${x<VOX?ax+aw*.78:ax-cw*.78}px;top:${y-cw*1.25}px;width:${cw}px;--d:${(i*.37)%1.6}s">${chickIMG(c)}</span>`;}}
+ if(done){h+=vSmoke(x,y,w,i);if(vGiftReady(i))h+=`<button type="button" class="vgift" data-g="${i}" style="left:${x-w*.14}px;top:${y-w*.5}px;width:${Math.max(34,w*.32)}px">🎁</button>`;const tr=vSlot(i)[3],aw=w*(tr?.42:.4),ax=x<VOX?x+w*.34:x-w*.34-aw;h+=`<span class="vad${far?" far":""}" data-c="${c}" style="left:${ax}px;top:${y-aw*1.45}px;width:${aw}px;--d:${(i*.53)%2}s"><img src="${VIMG}a${c}.webp" alt="" draggable="false"></span>`;if(G.chicks[c]){const cw=aw*.62;h+=`<span class="vchk" data-c="${c}" style="left:${x<VOX?ax+aw*.78:ax-cw*.78}px;top:${y-cw*1.25}px;width:${cw}px;--d:${(i*.37)%1.6}s">${chickIMG(c)}</span>`;}}
  return h;}
 function vRender(O,focus){const V=vState(),st=oakStage(),act=vActive();let h=`<div class="vmapw"><div class="vmap">`;
  h+=`<i class="voakfx s${st}"></i>`+vDecHTML()+vAmbientMap();for(let i=0;i<VSLOT.length;i++)h+=vHouseHTML(i,focus,act);
@@ -1783,13 +1784,13 @@ function vCam(O,W,focus){const vw=W.clientWidth,vh=W.clientHeight,base=vh/VMH,mn
  const clamp=()=>{c.s=Math.max(mn,Math.min(mx,c.s));const mw=VMW*c.s,mh=VMH*c.s;c.tx=mw<=vw?(vw-mw)/2:Math.min(0,Math.max(vw-mw,c.tx));c.ty=mh<=vh?(vh-mh)/2:Math.min(0,Math.max(vh-mh,c.ty));};
  const apply=()=>{clamp();M.style.transform=`translate(${c.tx}px,${c.ty}px) scale(${c.s})`;};apply();O._camApply=apply;
  const P=new Map();let moved=0,pinch=null;
- W.onpointerdown=e=>{if(e.target.closest(".vdec"))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===1)moved=0;try{W.setPointerCapture(e.pointerId);}catch(_){}if(P.size===2){const [a,b]=[...P.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:c.s};}};
+ W.onpointerdown=e=>{if(e.target.closest(".vdec,.vgift,.vchk"))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===1)moved=0;try{W.setPointerCapture(e.pointerId);}catch(_){}if(P.size===2){const [a,b]=[...P.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:c.s};}};
  W.onpointermove=e=>{const p=P.get(e.pointerId);if(!p)return;const nx=e.clientX,ny=e.clientY;
   if(P.size>=2&&pinch){p.x=nx;p.y=ny;const [a,b]=[...P.values()],d=Math.hypot(a.x-b.x,a.y-b.y),mxp=(a.x+b.x)/2,myp=(a.y+b.y)/2,ns=Math.max(mn,Math.min(mx,pinch.s*d/pinch.d)),k=ns/c.s;c.tx=mxp-(mxp-c.tx)*k;c.ty=myp-(myp-c.ty)*k;c.s=ns;moved=9;apply();return;}
   const dx=nx-p.x,dy=ny-p.y;p.x=nx;p.y=ny;moved+=Math.abs(dx)+Math.abs(dy);c.tx+=dx;c.ty+=dy;apply();};
  const end=e=>{P.delete(e.pointerId);if(P.size<2)pinch=null;};W.onpointerup=end;W.onpointercancel=end;
  W.onwheel=e=>{e.preventDefault();const r=W.getBoundingClientRect(),mxp=e.clientX-r.left,myp=e.clientY-r.top,ns=Math.max(mn,Math.min(mx,c.s*(e.deltaY<0?1.12:1/1.12))),k=ns/c.s;c.tx=mxp-(mxp-c.tx)*k;c.ty=myp-(myp-c.ty)*k;c.s=ns;apply();};
- W.addEventListener("click",e=>{if(moved>8){e.stopPropagation();e.preventDefault();moved=0;}},true);}
+ W.addEventListener("click",e=>{if(moved>14){e.stopPropagation();e.preventDefault();moved=0;}},true);}
 
 /* ===== a living village: walkers on the paths, flocks, glowing lanterns, smoke, water sparkle ===== */
 const VROUTES=[[[1116,742],[1116,644],[1049,592],[959,532],[884,457],[779,402],[659,363],[510,312],[390,300]],[[1116,644],[1199,592],[1289,532],[1349,480],[1424,427],[1499,367]],[[659,363],[614,420],[569,472]],[[884,457],[989,438],[1139,432]],[[1349,480],[1439,498],[1514,539],[1588,587]]];
