@@ -2680,7 +2680,7 @@ function levelPicker(){if(BUSY)return;const O=$("ov"),mx=lvMax(),St=G.stars||{};
    <button type="button" class="disc kyj-home" aria-label="${t("home")}">${IC.home}</button><button type="button" class="kyj-start">${t("letsFly")}</button><small class="kyj-skip">${t("tapSkip")}</small>`;
   document.body.appendChild(O);requestAnimationFrame(()=>O.classList.add("on"));O.querySelector(".kyj-home").addEventListener("click",e=>{e.stopPropagation();sfx("tap");O.remove();renderTitle();});
   const cam=O.querySelector(".kyj-cam"),bd=O.querySelector(".kyj-bird"),path=O.querySelector("#kyj-p"),L=path.getTotalLength();path.style.strokeDasharray=L;path.style.strokeDashoffset=L;
-  const set=(f)=>{const p=path.getPointAtLength(L*f),q=path.getPointAtLength(Math.min(L,L*f+2));bd.style.transform=`translate(${p.x-32}px,${p.y-74}px) scaleX(${q.x<p.x-.1?-1:1})`;cam.style.transform=`translate(${(innerWidth-W)/2}px,${H*.55-p.y}px)`;path.style.strokeDashoffset=L*(1-f);};
+  const set=(f)=>{const p=path.getPointAtLength(L*f),q=path.getPointAtLength(Math.min(L,L*f+2));bd.style.transform=`translate(${p.x-32}px,${p.y-74}px) rotate(${q.x<p.x-.1?-7:q.x>p.x+.1?7:0}deg)`;cam.style.transform=`translate(${(innerWidth-W)/2}px,${H*.55-p.y}px)`;path.style.strokeDashoffset=L*(1-f);};
   set(0);let done=false,raf=0,t0=0;const DUR=1900;
   const land=()=>{if(done)return;done=true;cancelAnimationFrame(raf);set(1);O.classList.add("landed");sfx("boom");setTimeout(()=>sfx("fan"),180);try{navigator.vibrate&&navigator.vibrate([30,50,20]);}catch(e){}
    try{const r=bd.getBoundingClientRect();FXC.burst(r.left+32,r.top+60,["#FFC83A","#fff",COL[c]],30,{sp:7,up:4});FXC.ring(r.left+32,r.top+60,"#FFE38A",110,5);}catch(e){}};
