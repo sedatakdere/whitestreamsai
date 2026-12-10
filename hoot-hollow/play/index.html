@@ -712,7 +712,7 @@ button:disabled{cursor:default}
 .bnnew .bnic{font-size:64px;line-height:1;animation:bnb 1.4s ease-in-out infinite}
 .bnnew .bns{margin:4px 0 8px;max-width:280px;color:#FFF0CF;font-weight:600;line-height:1.35}
 
-.voakhit{position:absolute;z-index:2;border:0;padding:0;background:none;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.voakhit{position:absolute;z-index:0;border:0;padding:0;background:none;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .voaktip{position:absolute;z-index:60;transform:translate(-50%,0);min-width:220px;max-width:280px;padding:12px 16px 12px;border-radius:18px;background:#FFF8E8;color:#3A1A06;box-shadow:0 4px 0 #C9A46A,0 12px 26px rgba(0,0,0,.45);text-align:center;animation:votip .35s cubic-bezier(.2,1.6,.4,1);transition:opacity .25s}
 .voaktip::before{content:"";position:absolute;left:50%;top:-9px;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom-color:#FFF8E8}
 .voaktip.gone{opacity:0}
@@ -1111,6 +1111,10 @@ h4 .newtag{position:relative;top:-2px;right:auto;margin-left:6px}
 .vdec{filter:none}.vdec img{filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
 .fseg{filter:none}
 
+.vh .vbub.vrdy{z-index:400!important;cursor:pointer;padding:8px 14px;touch-action:manipulation}
+.vh .vbub.vrdy::before{content:"";position:absolute;inset:-12px}
+.vmap .vh:has(.vrdy){z-index:300}
+
 </style>
 </head>
 <body>
@@ -1378,7 +1382,7 @@ function oakTip(O){O.querySelectorAll(".voaktip").forEach(e=>e.remove());const I
  setTimeout(()=>document.addEventListener("pointerdown",off,true),50);setTimeout(off,4200);}
 function oakHook(O){const M=O.querySelector(".vmap");if(!M||M.querySelector(".voakhit"))return;
  const b=document.createElement("button");b.type="button";b.className="voakhit";b.setAttribute("aria-label",t("oakTipT"));
- b.style.cssText=`left:${OAKC[0]-230}px;top:${OAKC[1]-190}px;width:460px;height:400px`;b.onclick=e=>{e.stopPropagation();oakTip(O);};M.appendChild(b);
+ b.style.cssText=`left:${OAKC[0]-170}px;top:${OAKC[1]-170}px;width:340px;height:330px`;b.onclick=e=>{e.stopPropagation();oakTip(O);};M.insertBefore(b,M.querySelector(".vh")||null);
  const s=oakStage();if(G.oakSeen==null){G.oakSeen=s;save();return;}
  if(s>G.oakSeen&&!O._oakBusy){const from=G.oakSeen;G.oakSeen=s;save();O._oakBusy=1;setTimeout(()=>oakCelebrate(O,from,s),650);}}
 /* wrap vRender once: every render gets the hotspot and the stage-up check */
@@ -1489,6 +1493,7 @@ function vRender(O,focus){const V=vState(),st=oakStage(),act=vActive();let h=`<d
  O.querySelectorAll(".vad").forEach(b=>b.onclick=()=>vSay(O,b,FAMSAY[+b.dataset.c%12]));O.querySelectorAll(".vchk").forEach(b=>b.onclick=()=>vSay(O,b,"♪ tweet!"));
  clearInterval(O._vt);let tk=0;O._vt=setInterval(()=>{if(!O.isConnected){clearInterval(O._vt);return;}O.querySelectorAll(".dtm").forEach(e=>{const l=+e.dataset.e-Date.now();if(l<=0){if(!O._dr){O._dr=1;setTimeout(()=>{O._dr=0;if(!O.querySelector(".vpan,.dtray")){sfx("done");vRender(O);}},200);}}else e.textContent=mmss2(l);});if(!G.vb)return;const e=O.querySelector(".vbt2");if(vbReady()){if(e){sfx("done");vRender(O);if(G.vb){G.vb.told=1;save();}vToast(O,t("vReady",{f:vFam(G.vb.i)}));}return;}if(e)e.textContent=mmss2(vbLeft());
   if(++tk%3===0&&!document.hidden&&!O.querySelector(".vpan")){const m=O.querySelector(".vbat .vbm");if(m){const r=m.getBoundingClientRect();if(r.width){FXC.burst(r.left+r.width*.3,r.top+r.height*.9,["#C9A86A","#8A5E36","#FFE38A"],LITE?3:6,{sp:3,up:2.5,sz:4});}}}},500);
+ O.querySelectorAll(".vh .vrdy").forEach(e=>{const go=ev=>{ev.stopPropagation();ev.preventDefault();if(G.vb&&vbReady())vbCollect(O);};e.addEventListener("pointerup",go);e.onclick=ev=>{ev.stopPropagation();};});
  O.querySelectorAll(".vh").forEach(b=>b.onclick=()=>{const i=+b.dataset.h,a=vActive();if(G.vb&&G.vb.i===i&&vbReady()){vbCollect(O);return;}if(a>=0&&i>a){sfx("bad");vToast(O,t("vLocked",{f:vFam(a)}));return;}vPanel(O,i);});}
 function vToast(O,txt){O.querySelectorAll(".vtst").forEach(e=>e.remove());const d=document.createElement("div");d.className="vtst";d.textContent=txt;O.appendChild(d);setTimeout(()=>d.remove(),2400);}
 function vPanel(O,i){const V=vState(),hs=V.h[i],c=VFAM[i];sfx("sel");O.querySelectorAll(".vpan").forEach(e=>e.remove());
@@ -1877,7 +1882,7 @@ function vCam(O,W,focus){const vw=W.clientWidth,vh=W.clientHeight,base=vh/VMH,mn
  const clamp=()=>{c.s=Math.max(mn,Math.min(mx,c.s));const mw=VMW*c.s,mh=VMH*c.s;c.tx=mw<=vw?(vw-mw)/2:Math.min(0,Math.max(vw-mw,c.tx));c.ty=mh<=vh?(vh-mh)/2:Math.min(0,Math.max(vh-mh,c.ty));};
  const apply=()=>{clamp();M.style.transform=`translate(${c.tx}px,${c.ty}px) scale(${c.s})`;};apply();O._camApply=apply;
  const P=new Map();let moved=0,pinch=null;
- W.onpointerdown=e=>{if(e.target.closest(".vdec,.vgift,.vchk"))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===1)moved=0;try{W.setPointerCapture(e.pointerId);}catch(_){}if(P.size===2){const [a,b]=[...P.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:c.s};}};
+ W.onpointerdown=e=>{if(e.target.closest(".vdec,.vgift,.vchk,.vrdy"))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===1)moved=0;try{W.setPointerCapture(e.pointerId);}catch(_){}if(P.size===2){const [a,b]=[...P.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:c.s};}};
  W.onpointermove=e=>{const p=P.get(e.pointerId);if(!p)return;const nx=e.clientX,ny=e.clientY;
   if(P.size>=2&&pinch){p.x=nx;p.y=ny;const [a,b]=[...P.values()],d=Math.hypot(a.x-b.x,a.y-b.y),mxp=(a.x+b.x)/2,myp=(a.y+b.y)/2,ns=Math.max(mn,Math.min(mx,pinch.s*d/pinch.d)),k=ns/c.s;c.tx=mxp-(mxp-c.tx)*k;c.ty=myp-(myp-c.ty)*k;c.s=ns;moved=9;apply();return;}
   const dx=nx-p.x,dy=ny-p.y;p.x=nx;p.y=ny;moved+=Math.abs(dx)+Math.abs(dy);c.tx+=dx;c.ty+=dy;apply();};
