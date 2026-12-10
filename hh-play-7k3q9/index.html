@@ -787,6 +787,11 @@ button:disabled{cursor:default}
 .dwork .vpv img{width:100%;height:100%;object-fit:contain}
 .vgift{z-index:400!important}
 
+#title.tf1 .flock{display:none!important}
+#title.tf2 .vcwin{height:clamp(76px,12vh,110px)!important}#title.tf2 .vcard{margin:8px 0 10px}
+#title.tf3 .tag{display:none!important}#title.tf3 .logo span{font-size:clamp(44px,14vw,64px)!important}#title.tf3 .t-top{margin-top:52px!important}
+#title.tf4 .vcwin{height:64px!important}#title.tf4 .big-go small{display:none}
+
 /* ===== Kuş Köyü ===== */
 .vstar{animation:vtw 2.4s ease-in-out infinite alternate;animation-delay:var(--d)}
 @keyframes vtw{0%{opacity:.25}100%{opacity:1}}
@@ -1422,7 +1427,7 @@ function vMiniFit(){const B=$("t-vil");if(!B)return;const W=B.querySelector(".vc
  const J=jobAt(),a=J?J.h:vActive(),s=a>=0?VSLOT[a]:[1060,470],k=ch/270,cx=s[0],cy=s[1]-40;let tx=cw/2-cx*k,ty=ch*.62-cy*k;tx=Math.min(0,Math.max(cw-2098*k,tx));ty=Math.min(0,Math.max(ch-749*k,ty));
  I.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;}
 function vMiniTick(){clearInterval(VCARD_T);VCARD_T=setInterval(()=>{const B=$("t-vil");if(!B||$("title").hidden){clearInterval(VCARD_T);return;}const e=B.querySelector(".vcs"),st=vcStatus();if(e.textContent!==st.s){e.textContent=st.s;e.className="vcs "+st.k;}},1000);}
-function titleExtra(){const mid=document.querySelector("#title .t-mid");if(mid&&!$("t-vil")){mid.insertAdjacentHTML("beforeend",vMiniHTML());}
+function titleExtra(){requestAnimationFrame(titleFit);setTimeout(titleFit,350);const mid=document.querySelector("#title .t-mid");if(mid&&!$("t-vil")){mid.insertAdjacentHTML("beforeend",vMiniHTML());}
  const B=$("t-vil");if(B){B.onclick=()=>{sfx("tap");const J=jobAt();if(J){village(J.h);setTimeout(()=>{const O=document.querySelector(".vilov");if(O)vGoJob(O,1);},450);return;}const a=vActive();village(a>=0?a:undefined);};requestAnimationFrame(vMiniFit);vMiniTick();}
  const sh=$("t-shop");if(sh&&!$("t-bn")){const b=document.createElement("button");b.type="button";b.className="plank sm bnb";b.id="t-bn";const nw=BNS.some(x=>x.h>0&&bnOpen(x)&&!(G.bnP||{})[x.k]);b.innerHTML=`<span class="bnbi">🎮</span><b>${t("bnBtn")}</b>${nw?`<i class="nbadge">!</i>`:""}`;sh.before(b);b.onclick=()=>{sfx("tap");bnGallery();};}}
 addEventListener("resize",()=>vMiniFit());
@@ -1443,6 +1448,11 @@ function vGoJob(O,quiet){const J=jobAt();if(!J||!O)return false;O.querySelectorA
  const W=O.querySelector(".vmapw"),c=O._cam;if(W&&c&&O._camApply&&VSLOT[J.h]){const vw=W.clientWidth;c.tx=vw/2-VSLOT[J.h][0]*c.s;O._camApply();}
  const el=J.k==="d"?O.querySelector(`.vdec[data-j="${J.j}"]`):O.querySelector(`.vh[data-h="${J.h}"]`);if(el){el.classList.remove("jobhl");void el.offsetWidth;el.classList.add("jobhl");setTimeout(()=>el.classList.remove("jobhl"),3200);}
  if(!quiet&&J.rdy)vToast(O,t("jobTap"));return true;}
+
+/* fit the home screen to any phone height: step-by-step compaction until nothing is cut off */
+function titleFit(){const T=$("title");if(!T||T.hidden||!T.clientHeight)return;const L=["tf1","tf2","tf3","tf4"];T.classList.remove(...L);
+ for(const c of L){if(T.scrollHeight<=T.clientHeight+1)break;T.classList.add(c);}}
+addEventListener("resize",()=>{clearTimeout(titleFit._t);titleFit._t=setTimeout(titleFit,150);});
 
 /* ===== Kuş Köyü — logic & UI ===== */
 const VPARTS=["w","r","d","x"];
