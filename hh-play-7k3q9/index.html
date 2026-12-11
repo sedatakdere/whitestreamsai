@@ -1084,9 +1084,9 @@ h4 .newtag{position:relative;top:-2px;right:auto;margin-left:6px}
 .vwalk{position:absolute;left:0;top:0;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}.vwalk img{width:100%;display:block;transform-origin:50% 100%}
 .vwalk:not(.idle) img{animation:vwk .32s ease-in-out infinite alternate}
 @keyframes vwk{from{translate:0 0;rotate:-4deg}to{translate:0 -3px;rotate:4deg}}
-.vmap .vflk{position:absolute;left:0;top:0;width:26px;z-index:2;pointer-events:none}.vmap .vflk{width:30px}.vmap .vflk .vfb{position:relative;display:block;width:100%;aspect-ratio:1;animation:vfbob .3s ease-in-out infinite alternate}
-.vmap .vflk .vfb svg{width:100%;height:100%;display:block;overflow:visible}
-@keyframes vfbob{from{transform:translateY(3px)}to{transform:translateY(-4px)}}
+.vmap .vflk{position:absolute;left:0;top:0;width:22px;z-index:2;pointer-events:none;will-change:transform}.vmap .vflk svg{width:100%;display:block;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.vmap .vflk .vgw{fill:#F4E7D2;stroke:#3A2614;stroke-width:1.3;paint-order:stroke;transform-box:fill-box;transform-origin:50% 80%;animation:vgbeat 1.2s ease-in-out infinite}
+@keyframes vgbeat{0%{transform:scaleY(1)}11%{transform:scaleY(-.55) scaleX(.9)}22%{transform:scaleY(1)}33%{transform:scaleY(-.55) scaleX(.9)}44%{transform:scaleY(1)}72%{transform:scaleY(.82) scaleX(1.04)}100%{transform:scaleY(1)}}
 .vglow{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:radial-gradient(circle,rgba(255,220,120,.55),rgba(255,200,90,0) 65%);mix-blend-mode:screen;pointer-events:none;z-index:25;animation:vglw 2.6s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes vglw{0%,100%{opacity:.9;transform:scale(1)}40%{opacity:.55;transform:scale(.88)}60%{opacity:1;transform:scale(1.06)}}
 .vmap .vsmk{z-index:3}.vmap .vsmk i{width:16px;height:16px;left:-8px;top:-8px}
@@ -1920,10 +1920,14 @@ function vLife(O){cancelAnimationFrame(O._raf);const M=O.querySelector(".vmap");
  const fams=Object.keys(G.chicks||{}).map(Number),pool=fams.length?fams:[0,1,2,3];let fl=performance.now()+1800;
  const tick=now=>{if(!O.isConnected)return;O._raf=requestAnimationFrame(tick);if(document.hidden)return;if(now>fl){fl=now+7000+Math.random()*7000;vFlockMap(M,pool);}};
  O._raf=requestAnimationFrame(tick);}
-function vFlockMap(M,pool){const O=M.closest(".vilov"),c=O&&O._cam;let vy0=40,vy1=200;if(c&&c.s){const H=O.clientHeight;vy0=Math.max(20,(110-c.ty)/c.s);vy1=Math.max(vy0+40,(H*.45-c.ty)/c.s);}
- const dir=Math.random()<.5?1:-1,y=vy0+Math.random()*(vy1-vy0),n=(LITE?2:3)+((Math.random()*3)|0);for(let k=0;k<n;k++){const d=document.createElement("span");d.className="vflk fly";d.innerHTML=`<b class="vfb" style="animation-delay:-${(Math.random()*.3).toFixed(2)}s">${bird(pool[(Math.random()*pool.length)|0])}</b>`;
-  M.appendChild(d);const x0=dir>0?-80-k*40:VMW+80+k*40,x1=dir>0?VMW+120:-120,yy=y+(k%2?18:0)+k*5;
-  const a=d.animate([{transform:`translate(${x0}px,${yy}px) rotate(${dir*6}deg)`},{transform:`translate(${(x0+x1)/2}px,${yy-30}px) rotate(${dir*4}deg)`},{transform:`translate(${x1}px,${yy+10}px) rotate(${dir*7}deg)`}],{duration:16000+k*500,delay:k*250,easing:"linear"});a.onfinish=()=>d.remove();}}
+function vFlockMap(M,pool){const O=M.closest(".vilov"),c=O&&O._cam;let vy0=40,vy1=200,vx0=0,vx1=VMW,sc=1;if(c&&c.s){const H=O.clientHeight,Wd=O.clientWidth;sc=c.s;vy0=Math.max(20,(120-c.ty)/c.s);vy1=Math.max(vy0+40,(H*.42-c.ty)/c.s);vx0=(-c.tx)/c.s;vx1=(Wd-c.tx)/c.s;}
+ const dir=Math.random()<.5?1:-1,y=vy0+Math.random()*(vy1-vy0),n=(LITE?4:6)+((Math.random()*4)|0),D=Math.max(5500,Math.min(16000,(vx1-vx0)*sc*22))*(0.9+Math.random()*.25),R=(a,b)=>a+Math.random()*(b-a);
+ for(let k=0;k<n;k++){const d=document.createElement("span"),sz=R(26,40)/Math.max(.6,Math.min(1.6,sc))*(k===0?1.12:1),beat=R(.9,1.5);d.className="vflk";d.style.width=sz+"px";d.style.opacity=(.8+Math.random()*.2).toFixed(2);
+  d.innerHTML=`<svg viewBox="0 0 40 20"><path class="vgw" style="animation-duration:${beat.toFixed(2)}s;animation-delay:-${R(0,beat).toFixed(2)}s" d="M0 9C6 2 13 2 20 11C27 2 34 2 40 9C33 6 26 8 20 15C14 8 7 6 0 9Z"/></svg>`;M.appendChild(d);
+  /* loose V formation with each bird drifting on its own */
+  const row=Math.ceil(k/2),side=k%2?1:-1,ox=-row*R(26,38),oy=row*side*R(12,20)+R(-6,6),x0=(dir>0?vx0-70:vx1+70)+ox*dir,x1=dir>0?vx1+90-ox:vx0-90+ox,bob=R(6,14),fq=R(3.5,6),ph=R(0,6.28),wob=R(-18,18),dd=D*R(.96,1.04);
+  const K=28,kf=[];for(let q=0;q<=K;q++){const u=q/K,xx=x0+(x1-x0)*u,yy=y+oy+Math.sin(ph+u*fq*6.28)*bob+Math.sin(u*3.14)*wob-u*R(10,30),tilt=Math.cos(ph+u*fq*6.28)*-8*dir;kf.push({transform:`translate(${xx.toFixed(1)}px,${yy.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)`});}
+  const a=d.animate(kf,{duration:dd,delay:k*R(60,160),easing:"linear"});a.onfinish=()=>d.remove();}}
 
 /* decoration being installed: show the job with a timer and let an hourglass speed it up too */
 function decWork(O,j){const d=decList()[j];if(!d||!d.end)return;O.querySelectorAll(".vpan").forEach(e=>e.remove());const P=document.createElement("div");P.className="vpan dwork";
