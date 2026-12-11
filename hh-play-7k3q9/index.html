@@ -1917,10 +1917,11 @@ function vLife(O){cancelAnimationFrame(O._raf);const M=O.querySelector(".vmap");
  VSMOKE.forEach(([x,y],i)=>h+=`<span class="vsmk" style="left:${x}px;top:${y}px;--d:${(i*.6)%2.4}s"><i></i><i></i><i></i></span>`);
  h+=`<i class="vlake"></i><i class="vlake l2"></i>`;M.insertAdjacentHTML("beforeend",h);
  if(red)return;
- const fams=Object.keys(G.chicks||{}).map(Number),pool=fams.length?fams:[0,1,2,3];let fl=performance.now()+4000;
- const tick=now=>{if(!O.isConnected)return;O._raf=requestAnimationFrame(tick);if(document.hidden)return;if(!LITE&&now>fl){fl=now+10000+Math.random()*10000;vFlockMap(M,pool);}};
+ const fams=Object.keys(G.chicks||{}).map(Number),pool=fams.length?fams:[0,1,2,3];let fl=performance.now()+1800;
+ const tick=now=>{if(!O.isConnected)return;O._raf=requestAnimationFrame(tick);if(document.hidden)return;if(now>fl){fl=now+7000+Math.random()*7000;vFlockMap(M,pool);}};
  O._raf=requestAnimationFrame(tick);}
-function vFlockMap(M,pool){const dir=Math.random()<.5?1:-1,y=40+Math.random()*120,n=3+((Math.random()*3)|0);for(let k=0;k<n;k++){const d=document.createElement("span");d.className="vflk fly";d.innerHTML=`<b class="vfb" style="animation-delay:-${(Math.random()*.3).toFixed(2)}s">${bird(pool[(Math.random()*pool.length)|0])}</b>`;
+function vFlockMap(M,pool){const O=M.closest(".vilov"),c=O&&O._cam;let vy0=40,vy1=200;if(c&&c.s){const H=O.clientHeight;vy0=Math.max(20,(110-c.ty)/c.s);vy1=Math.max(vy0+40,(H*.45-c.ty)/c.s);}
+ const dir=Math.random()<.5?1:-1,y=vy0+Math.random()*(vy1-vy0),n=(LITE?2:3)+((Math.random()*3)|0);for(let k=0;k<n;k++){const d=document.createElement("span");d.className="vflk fly";d.innerHTML=`<b class="vfb" style="animation-delay:-${(Math.random()*.3).toFixed(2)}s">${bird(pool[(Math.random()*pool.length)|0])}</b>`;
   M.appendChild(d);const x0=dir>0?-80-k*40:VMW+80+k*40,x1=dir>0?VMW+120:-120,yy=y+(k%2?18:0)+k*5;
   const a=d.animate([{transform:`translate(${x0}px,${yy}px) rotate(${dir*6}deg)`},{transform:`translate(${(x0+x1)/2}px,${yy-30}px) rotate(${dir*4}deg)`},{transform:`translate(${x1}px,${yy+10}px) rotate(${dir*7}deg)`}],{duration:16000+k*500,delay:k*250,easing:"linear"});a.onfinish=()=>d.remove();}}
 
