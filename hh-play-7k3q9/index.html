@@ -1121,9 +1121,9 @@ h4 .newtag{position:relative;top:-2px;right:auto;margin-left:6px}
 .vh .vbub.vrdy::before{content:"";position:absolute;inset:-12px}
 .vmap .vh:has(.vrdy){z-index:300}
 
-.voakp{position:absolute;left:760px;top:0;width:580px;height:440px;pointer-events:none;z-index:1;user-select:none}
+.voakp{position:absolute;left:760px;top:0;width:580px;height:440px;pointer-events:none;z-index:0;user-select:none}
 .voakp.s0{filter:brightness(.8) saturate(.7)}.voakp.s2{filter:saturate(.85)}
-.voakp.voold{z-index:2;--r:0%;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 54% 46%,transparent var(--r),#000 calc(var(--r) + 10%));mask-image:radial-gradient(ellipse 50% 50% at 54% 46%,transparent var(--r),#000 calc(var(--r) + 10%))}
+.voakp.voold{z-index:0;--r:0%;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 54% 46%,transparent var(--r),#000 calc(var(--r) + 10%));mask-image:radial-gradient(ellipse 50% 50% at 54% 46%,transparent var(--r),#000 calc(var(--r) + 10%))}
 
 </style>
 </head>
@@ -1409,7 +1409,7 @@ function oakCelebrate(O,from,to){const M=O.querySelector(".vmap"),W=O.querySelec
  const pan=ts=>{if(k0==null)k0=ts;const p=Math.min(1,(ts-k0)/700),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;c.tx=tx0+(tx1-tx0)*e;c.ty=ty0+(ty1-ty0)*e;O._camApply&&O._camApply();if(p<1)requestAnimationFrame(pan);else step2();};
  /* the old look sits on top of the new one; a ring opens from the trunk outwards and reveals the new colour */
  const nfx=M.querySelector(".voakfx"),cur=M.querySelector(".voakp");let old;
- if(cur){old=cur.cloneNode();old.classList.add("voold");M.appendChild(old);}else{old=document.createElement("i");old.className=`voakfx s${from} voold`;M.appendChild(old);}
+ if(cur){old=cur.cloneNode();old.classList.add("voold");cur.after(old);}else{old=document.createElement("i");old.className=`voakfx s${from} voold`;M.appendChild(old);}
  if(to<4){if(cur){cur.src=`${VIMG}oakp${to<2?1:2}.webp`;cur.className=`voakp s${to}`;}else if(nfx)nfx.insertAdjacentHTML("beforebegin",oakLayerHTML(to).replace(/<i[^>]*><\/i>$/,""));}else if(cur)cur.remove();
  if(nfx)nfx.className=`voakfx s${to}`;
  requestAnimationFrame(pan);sfx("whoosh");
