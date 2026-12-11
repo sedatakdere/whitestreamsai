@@ -1921,12 +1921,12 @@ function vLife(O){cancelAnimationFrame(O._raf);const M=O.querySelector(".vmap");
  const tick=now=>{if(!O.isConnected)return;O._raf=requestAnimationFrame(tick);if(document.hidden)return;if(now>fl){fl=now+22000+Math.random()*28000;vFlockMap(M,pool);}};
  O._raf=requestAnimationFrame(tick);}
 function vFlockMap(M,pool){const O=M.closest(".vilov"),c=O&&O._cam;let vy0=40,vy1=200,vx0=0,vx1=VMW,sc=1;if(c&&c.s){const H=O.clientHeight,Wd=O.clientWidth;sc=c.s;vy0=Math.max(20,(120-c.ty)/c.s);vy1=Math.max(vy0+40,(H*.42-c.ty)/c.s);vx0=(-c.tx)/c.s;vx1=(Wd-c.tx)/c.s;}
- const dir=Math.random()<.5?1:-1,y=vy0+Math.random()*(vy1-vy0),gr=Math.random(),n=gr<.2?1:gr<.4?2:gr<.7?(3+((Math.random()*3)|0)):(LITE?5:6+((Math.random()*5)|0)),slope=(Math.random()-.5)*(vy1-vy0)*.9,D=Math.max(5500,Math.min(16000,(vx1-vx0)*sc*22))*(0.9+Math.random()*.25),R=(a,b)=>a+Math.random()*(b-a);
+ const dir=Math.random()<.5?1:-1,y=vy0+Math.random()*(vy1-vy0),gr=Math.random(),n=gr<.2?1:gr<.4?2:gr<.7?(3+((Math.random()*3)|0)):(LITE?5:6+((Math.random()*5)|0)),slope=(Math.random()-.5)*(vy1-vy0)*.9,SP=(vx1-vx0)/(7+Math.random()*3)/1000,R=(a,b)=>a+Math.random()*(b-a);
  for(let k=0;k<n;k++){const d=document.createElement("span"),sz=R(26,40)/Math.max(.6,Math.min(1.6,sc))*(k===0?1.12:1),beat=R(.9,1.5);d.className="vflk";d.style.width=sz+"px";d.style.opacity=(.8+Math.random()*.2).toFixed(2);
   d.innerHTML=`<svg viewBox="0 0 40 20"><path class="vgw" style="animation-duration:${beat.toFixed(2)}s;animation-delay:-${R(0,beat).toFixed(2)}s" d="M0 9C6 2 13 2 20 11C27 2 34 2 40 9C33 6 26 8 20 15C14 8 7 6 0 9Z"/></svg>`;M.appendChild(d);
   /* loose V formation with each bird drifting on its own */
-  const row=Math.ceil(k/2),side=k%2?1:-1,ox=-row*R(26,38),oy=row*side*R(12,20)+R(-6,6),x0=(dir>0?vx0-70:vx1+70)+ox*dir,x1=dir>0?vx1+90-ox:vx0-90+ox,bob=R(6,14),fq=R(3.5,6),ph=R(0,6.28),wob=R(-18,18),dd=D*R(.96,1.04);
-  const K=28,kf=[];for(let q=0;q<=K;q++){const u=q/K,xx=x0+(x1-x0)*u,yy=y+oy+slope*u+Math.sin(ph+u*fq*6.28)*bob+Math.sin(u*3.14)*wob,tilt=Math.cos(ph+u*fq*6.28)*-8*dir;kf.push({transform:`translate(${xx.toFixed(1)}px,${yy.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)`});}
+  const row=Math.ceil(k/2),side=k%2?1:-1,ox=-row*R(26,38),oy=row*side*R(12,20)+R(-6,6),x0=(dir>0?vx0-70:vx1+70)+ox*dir,x1=dir>0?VMW+160:-160,bob=R(6,14),fq=R(3.5,6),ph=R(0,6.28),wob=R(-18,18),dd=Math.abs(x1-x0)/SP*R(.96,1.04),far=Math.abs((dir>0?vx1:vx0)-x0)/Math.abs(x1-x0);
+  const K=40,kf=[];for(let q=0;q<=K;q++){const u=q/K,xx=x0+(x1-x0)*u,uv=Math.min(1,u/Math.max(.2,far)),aw=Math.max(0,(u-far)/Math.max(.05,1-far)),yy=y+oy+slope*uv+Math.sin(ph+u*fq*6.28*(1/Math.max(.3,far)))*bob*(1-aw*.6)+Math.sin(uv*3.14)*wob-aw*aw*(y-10)*.85,sc2=1-aw*.6,tilt=Math.cos(ph+u*fq*6.28)*-8*dir;kf.push({transform:`translate(${xx.toFixed(1)}px,${yy.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg) scale(${sc2.toFixed(3)})`});}
   const a=d.animate(kf,{duration:dd,delay:k*R(60,160),easing:"linear"});a.onfinish=()=>d.remove();}}
 
 /* decoration being installed: show the job with a timer and let an hourglass speed it up too */
