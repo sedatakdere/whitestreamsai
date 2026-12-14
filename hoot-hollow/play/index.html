@@ -2487,7 +2487,7 @@ function fly(a,b,m){BUSY=true;const E=$("tubes");const A=E.querySelector(`.tk[da
   if(full){setTimeout(()=>sfx("done"),120);if(Bn){Bn.classList.add("sing");const r=Bn.getBoundingClientRect();FXC.burst(r.left+r.width/2,r.top+10,["#fff","#B8E986","#FFE38A",COL[tb[0]]],26,{sp:7,up:4});FXC.ring(r.left+r.width/2,r.top+10,"#FFF3B0",90,5);famFX(tb[0],r.left+r.width/2,r.top+10,Bn);}vib([12,40,12]);streak++;S.cb=streak;S.cbMax=Math.max(S.cbMax||0,S.cb);if(!solved(S.T)){praise(streak);if(S.cb>=2)combo(S.cb);}else{owl("spin");finale(b,S.cb);}}
   else{vib(8);streak=0;}
   if(full)S.ice=S.ice.filter(([tt])=>tt!==b);mysCheck();bombCheck();
-  if(solved(S.T)){S.vine=S.web=S.crow=S.storm=-1;S.ice=[];S.stolen=-1;setTimeout(win,full?1900:180);}else{tickObs(full);setTimeout(()=>{if(S.won||BUSY)return;if(!anyMove()&&!rescue()){mood(S.T.map((_,i)=>topB(i)),"oh");setTimeout(stuck,700);}else setTimeout(deadCheck,350);},S.crow>=0?500:0);}persist();},dur+gap*(m-1)+20);}
+  if(solved(S.T)){S.vine=S.web=S.crow=S.storm=-1;S.ice=[];S.stolen=-1;setTimeout(win,full?1900:180);}else if(stolenLast()){setTimeout(()=>{if(!S.won&&S.stolen>=0&&!BUSY)returnBird(true);},450);}else{tickObs(full);setTimeout(()=>{if(S.won||BUSY)return;if(!anyMove()&&!rescue()){mood(S.T.map((_,i)=>topB(i)),"oh");setTimeout(stuck,700);}else setTimeout(deadCheck,350);},S.crow>=0?500:0);}persist();},dur+gap*(m-1)+20);}
 function tickObs(full){
  if(S.web>=0&&!S.bomb){S.webN--;if(S.webN<=0)webSnap();else{const e=document.querySelector(`.tk[data-t="${S.web}"] .ob-w em`);if(e)e.textContent=S.webN;}}
  if(S.vine>=0){S.vineN=(S.vineN||10)-1;if(full||S.vineN<=0)vineGo();}
@@ -2569,15 +2569,16 @@ function steal(){const t0=S.crow,ce=document.querySelector(`.tk[data-t="${t0}"] 
  const np=nestPos();let from={x:innerWidth/2,y:innerHeight/2,w:60,h:52};if(ce){const r=ce.getBoundingClientRect();from={x:r.left+r.width/2,y:r.top+r.height/2+10,w:r.width,h:r.height*1.4};}
  if(be)be.style.visibility="hidden";paint();
  const f=flyTo(`<div class="cr-carry">${CROW}<div class="cr-bird">${bird(col,"oh")}</div></div>`,"crowfly",from,np?{x:np.x,y:np.y-22,w:52}:{x:innerWidth+80,y:40,w:52},900,90);
- f.a.onfinish=()=>{f.d.remove();BUSY=false;paint();toast(t("crowStole"));persist();if(!anyMove()&&!rescue())setTimeout(stuck,500);};}
+ f.a.onfinish=()=>{f.d.remove();BUSY=false;paint();toast(t("crowStole"));if(stolenLast())setTimeout(()=>{if(!S.won&&S.stolen>=0&&!BUSY)returnBird(true);},900);persist();if(!anyMove()&&!rescue())setTimeout(stuck,500);};}
 function crowGiveUp(){const i=S.crow,e=document.querySelector(`.tk[data-t="${i}"] .ob-c`);S.crow=-1;S.crowIn=5;misInc("crow");sfx("caw");toast(t("crowGive"));
  if(e){const r=e.getBoundingClientRect(),c=e.cloneNode(true);c.className="ob-c gone";c.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;z-index:60`;document.body.appendChild(c);setTimeout(()=>c.remove(),900);}
  paint();persist();}
+function stolenLast(){if(!S||S.stolen<0)return false;const T=S.T.map(x=>x.slice()),d=T.findIndex(x=>x.length===CAP-1&&x.every(y=>y===S.stolen));if(d<0)return false;T[d].push(S.stolen);return solved(T);}
 function returnBird(forced){if(S.stolen<0)return;const col=S.stolen,np=nestPos(),ow=document.querySelector("#game .owl");
  const ok=i=>!locked(i)&&S.T[i].length<CAP;let dest=S.T.map((x,i)=>i).filter(i=>ok(i)&&S.T[i].length&&S.T[i][S.T[i].length-1]===col&&iceTop(i)!==S.T[i].length-1)[0];
  if(dest==null)dest=S.T.map((x,i)=>i).filter(i=>ok(i)&&!S.T[i].length)[0];if(dest==null)dest=S.T.map((x,i)=>i).filter(ok).sort((a,b)=>S.T[a].length-S.T[b].length)[0];
  if(dest==null){S.stealN=3;return;}
- BUSY=true;sfx("hoot");const done=()=>{S.T[dest].push(col);S.stolen=-1;S.stealN=0;S.crowIn=5;S.H=[];BUSY=false;paint();mood([topB(dest)],"joy",1300);toast(t("owlBack"));sfx("done");persist();
+ BUSY=true;sfx("hoot");const done=()=>{S.T[dest].push(col);S.stolen=-1;S.stealN=0;S.crowIn=5;S.H=[];BUSY=false;paint();mood([topB(dest)],"joy",1300);toast(t("owlBack"));sfx("done");persist();if(solved(S.T)){S.vine=S.web=S.crow=S.storm=-1;S.ice=[];setTimeout(win,900);return;}
    if(forced||!anyMove()){if(solved(S.T)){setTimeout(win,500);}else if(!anyMove()&&!rescue())setTimeout(stuck,600);}else if(solved(S.T))setTimeout(win,500);};
  if(!ow||!np){done();return;}
  const a=ow.getBoundingClientRect();ow.style.visibility="hidden";const from={x:a.left+a.width/2,y:a.top+a.height/2,w:a.width,h:a.height};
